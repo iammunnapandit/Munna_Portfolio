@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#fcf8ee">
+<meta name="theme-color" content="#2b0613">
 <title>Munna &amp; Rani • 27 February 2027</title>
 <meta name="description" content="With our families, we invite you to celebrate our Tilak on 24 February and Shubh Vivah on 27 February 2027.">
 <link rel="preload" href="/wedding/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wedding/images/together.webp" as="image">
 <link rel="stylesheet" href="/wedding/style.css">
-<script src="/wedding/wedding.js" defer></script>
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('closed');setTimeout(()=>window.weddingReady||document.documentElement.classList.remove('closed'),8000)}</script>
+<link rel="preload" href="/wedding/images/toran.webp" as="image">
+<script src="/wedding/wedding.js" defer onerror="document.documentElement.classList.remove('closed')"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -28,6 +30,13 @@
 <path d="M27 31Q20 31 15 34M27 31Q34 31 39 34"/></g></symbol>
 <symbol id="orn" viewBox="0 0 108 20"><path d="M0 10H85M108 10c-11-4-14-5-21 0 7 5 10 4 21 0M91 9Q81 8 78 2Q86 3 91 9M91 11Q81 12 78 18Q86 17 91 11" fill="currentColor" stroke="currentColor" stroke-width=".75"/></symbol>
 </defs></svg>
+<div id="door" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+<div class="leaf left"><div class="panel-line"></div><img src="/wedding/images/mandala.svg" alt=""></div>
+<div class="leaf right"><div class="panel-line"></div><img src="/wedding/images/mandala.svg" alt=""></div>
+<div class="toran" aria-hidden="true"></div>
+<p class="door-top"><span lang="hi">शुभ विवाह</span><b id="doorGuest" hidden></b></p>
+<button id="openDoor"><span class="seal" aria-hidden="true">M<i>&amp;</i>R</span><span class="door-label" data-hi="निमंत्रण खोलें">Open the invitation</span></button>
+</div>
 <header>
 <div class="head">
 <a class="mark" href="#home" aria-label="Munna and Rani">M<i>&amp;</i>R</a>
@@ -46,8 +55,9 @@
 </header>
 <main>
 <section id="home" class="hero">
-<img class="river" alt="" src="/wedding/images/river.webp">
-<img class="flower topRose" alt="" src="/wedding/images/roses.webp">
+<img class="river" alt="" src="/wedding/images/river-night.webp" width="2172" height="394">
+<canvas id="ghat" aria-hidden="true"></canvas>
+<div class="toran" aria-hidden="true"></div>
 <div class="stage">
 <div class="intro">
 <div class="shubh" lang="hi"><span></span>शुभ विवाह<span></span></div>
@@ -59,7 +69,8 @@
 <button class="primary save" data-calendar="27" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Save the Date</span></button>
 </div>
 <div class="portrait">
-<div class="arch">
+<img class="mandala" src="/wedding/images/mandala.svg" alt="">
+<div class="arch" data-tilt>
 <button class="photo main-photo" data-photo="0" aria-label="View engagement portrait">
 <img src="/wedding/images/together.webp" alt="Munna and Rani at their engagement, wearing garlands of red roses and white flowers" width="1024" height="1536" fetchpriority="high"></button>
 </div>
@@ -71,21 +82,20 @@
 <aside class="countdown" aria-label="Countdown to the wedding">
 <div class="time-row" role="timer" aria-live="off">
 <span class="thread"></span>
-<div><strong id="days">00</strong><small data-hi="दिन">Days</small></div><i></i>
-<div><strong id="hrs">00</strong><small data-hi="घंटे">Hours</small></div><i></i>
-<div><strong id="mins">00</strong><small data-hi="मिनट">Minutes</small></div><i></i>
-<div><strong id="secs">00</strong><small data-hi="सेकंड">Seconds</small></div>
+<div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="1"/></svg><strong id="days">00</strong><small data-hi="दिन">Days</small></div><i></i>
+<div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="1"/></svg><strong id="hrs">00</strong><small data-hi="घंटे">Hours</small></div><i></i>
+<div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="1"/></svg><strong id="mins">00</strong><small data-hi="मिनट">Minutes</small></div><i></i>
+<div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="1"/></svg><strong id="secs">00</strong><small data-hi="सेकंड">Seconds</small></div>
 <span class="thread"></span>
 </div>
 <p id="weddingDay" hidden></p>
 </aside>
 <section class="story wrap" id="story">
-<div class="keepsake">
+<div class="keepsake" data-tilt>
 <button class="photo" data-photo="1"><img src="/wedding/images/namaste.webp" width="1024" height="1536" alt="Munna and Rani greeting everyone with folded hands" loading="lazy"><svg class="ic zoom"><use href="#expand"/></svg></button>
 </div>
 <div class="letter">
 <div class="lotus"><svg><use href="#bud"/></svg></div>
-<p class="kicker" data-hi="हमारी कहानी">Our story</p>
 <h2 data-hi="बात घर से शुरू हुई">It began with<br>our families</h2>
 <p id="guest" hidden></p>
 <p data-hi="हमारे परिवारों ने हमें मिलवाया। फिर सगाई के दिन सब एक साथ थे। गले में गुलाब की मालाएँ थीं और हर कोई हमारे साथ एक तस्वीर खिंचवाना चाहता था।">Our families introduced us. Then came our engagement, the rose garlands, and everyone finding a spot beside us for a photograph.</p>
@@ -98,25 +108,27 @@
 <div class="lotus"><svg><use href="#bud"/></svg></div>
 <h2 data-hi="मांगलिक कार्यक्रम">The Celebrations</h2>
 <div class="schedule">
-<article>
-<div class="kicker" data-hi="बुधवार">Wednesday</div>
-<time datetime="2027-02-24" data-hi="24 फ़रवरी 2027">24 February 2027</time>
+<article class="tilak" data-tilt><svg class="jharokha" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path class="fillp" d="M4 556V196C4 172 14 160 34 154C34 128 50 110 78 106C82 78 108 58 138 60C152 40 180 34 200 6C220 34 248 40 262 60C292 58 318 78 322 106C350 110 366 128 366 154C386 160 396 172 396 196V556Z"/><path class="linep" d="M18 542V202C18 182 28 172 47 168C46 140 60 122 89 119C92 90 114 72 143 75C158 54 182 48 200 27C218 48 242 54 257 75C286 72 308 90 311 119C340 122 354 140 353 168C372 172 382 182 382 202V542Z"/></svg>
+<svg class="rite" viewBox="0 0 120 130" aria-hidden="true"><g fill="#56701f"><path d="M60 56C46 44 48 24 60 8C72 24 74 44 60 56Z" transform="rotate(-72 60 56)"/><path d="M60 56C46 44 48 24 60 8C72 24 74 44 60 56Z" transform="rotate(72 60 56)"/><path d="M60 56C46 44 48 24 60 8C72 24 74 44 60 56Z" transform="rotate(-42 60 56)" fill="#6d8a2b"/><path d="M60 56C46 44 48 24 60 8C72 24 74 44 60 56Z" transform="rotate(42 60 56)" fill="#6d8a2b"/></g><path d="M60 4C64 12 78 20 78 38C78 50 70 56 60 56S42 50 42 38C42 20 56 12 60 4Z" fill="#6b3414"/><path d="M60 8C57 22 52 30 52 42M60 8C63 22 68 30 68 42" stroke="#a9683a" stroke-width="1.6" fill="none"/><path d="M39 53H81L78 61H42ZM45 61H75L73 69H47Z" fill="#7c1230"/><path d="M47 69H73C90 73 97 84 95 95C92 110 77 119 60 119S28 110 25 95C23 84 30 73 47 69Z" fill="#7c1230"/><path d="M46 118H74L79 126H41Z" fill="#5a0b22"/><path d="M27 86Q35.200 94 43.500 86T60 86T76.500 86T93 86M27 100Q35.200 92 43.500 100T60 100T76.500 100T93 100" fill="none" stroke="#ffd98a" stroke-width="2"/><g fill="#ffd98a"><circle cx="35" cy="93" r="2"/><circle cx="51.500" cy="93" r="2"/><circle cx="68" cy="93" r="2"/><circle cx="85" cy="93" r="2"/><rect x="44" y="64" width="32" height="1.800"/></g></svg>
 <h3 data-hi="तिलक समारोह">Tilak Ceremony</h3>
+<time datetime="2027-02-24"><b>24</b><span data-hi="फ़रवरी 2027">February 2027</span></time>
+<div class="day" data-hi="बुधवार">Wednesday</div>
 <button class="calendar-link" data-calendar="24" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
 </article>
-<article>
-<div class="kicker" data-hi="शनिवार">Saturday</div>
-<time datetime="2027-02-27" data-hi="27 फ़रवरी 2027">27 February 2027</time>
+<article class="vivah" data-tilt><svg class="jharokha" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path class="fillp" d="M4 556V196C4 172 14 160 34 154C34 128 50 110 78 106C82 78 108 58 138 60C152 40 180 34 200 6C220 34 248 40 262 60C292 58 318 78 322 106C350 110 366 128 366 154C386 160 396 172 396 196V556Z"/><path class="linep" d="M18 542V202C18 182 28 172 47 168C46 140 60 122 89 119C92 90 114 72 143 75C158 54 182 48 200 27C218 48 242 54 257 75C286 72 308 90 311 119C340 122 354 140 353 168C372 172 382 182 382 202V542Z"/></svg>
+<svg class="rite" viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd35c"/><stop offset=".55" stop-color="#ff8f1f"/><stop offset="1" stop-color="#e8481a"/></linearGradient></defs><g class="fire"><path class="f1" d="M60 92C32 92 28 68 40 50C42 58 46 60 49 60C46 38 54 22 64 8C64 26 78 34 80 50C82 48 83 44 83 41C92 58 90 92 60 92Z" fill="url(#fl)"/><path class="f2" d="M60 92C44 92 42 74 52 62C54 68 57 68 58 66C57 54 62 46 66 40C67 52 76 58 76 72C76 84 70 92 60 92Z" fill="#ffe08a"/></g><path d="M34 86L86 94M86 86L34 94" stroke="#7a3d14" stroke-width="7" stroke-linecap="round"/><path d="M22 94H98L92 106H28Z" fill="#e2ac52"/><path d="M28 106H92L97 116H23Z" fill="#c78d35"/><path d="M16 116H104V126H16Z" fill="#e2ac52"/><path d="M30 100H90M24 121H96" stroke="#7c1230" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg>
 <h3 data-hi="शुभ विवाह">Shubh Vivah</h3>
+<time datetime="2027-02-27"><b>27</b><span data-hi="फ़रवरी 2027">February 2027</span></time>
+<div class="day" data-hi="शनिवार">Saturday</div>
 <button class="calendar-link" data-calendar="27" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
 </article>
 </div>
 <p class="update" data-hi="दोनों कार्यक्रमों का समय और स्थान जल्द ही साझा करेंगे।">We’ll share the times and venues for both celebrations soon.</p>
 </div>
 </section>
-<section id="gallery" class="gallery wrap">
+<section id="gallery" class="gallery">
+<div class="wrap">
 <div class="lotus"><svg><use href="#bud"/></svg></div>
-<p class="kicker" data-hi="तस्वीरें">Gallery</p>
 <h2 data-hi="सगाई की यादें">Our Engagement</h2>
 <div class="album">
 <button data-photo="2" class="photo"><img src="/wedding/images/blessings.webp" alt="The couple seeking blessings together" width="1536" height="1024" loading="lazy"></button>
@@ -124,14 +136,20 @@
 <button data-photo="4" class="photo"><img src="/wedding/images/stairs.webp" alt="Munna arriving with family" width="1024" height="1536" loading="lazy"></button>
 <button data-photo="5" class="photo"><img src="/wedding/images/family.webp" alt="Group portrait at the engagement" width="1536" height="1024" loading="lazy"></button>
 <button data-photo="6" class="photo"><img src="/wedding/images/selfie.jpeg" alt="A selfie from the celebration" width="1152" height="1536" loading="lazy"></button>
+<button data-photo="7" class="photo"><img src="/wedding/images/arrival.webp" alt="A quiet moment on the way to the engagement" width="1200" height="1800" loading="lazy"></button>
+</div>
+<div class="flow-tools" hidden>
+<button id="flowPrev" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="flowNext" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 <button id="viewAll" class="calendar-link" data-photo="0"><svg class="ic" viewBox="0 0 24 24"><use href="#expand"/></svg><span data-hi="सभी 8 तस्वीरें देखें">View all 8 photos</span></button>
+</div>
 </section>
 <section id="rsvp" class="rsvp">
+<canvas id="sky" aria-hidden="true"></canvas>
 <img src="/wedding/images/roses.webp" loading="lazy" class="flower left" alt=""><img src="/wedding/images/roses.webp" loading="lazy" class="flower right" alt="">
 <div class="letter">
 <div class="lotus"><svg><use href="#bud"/></svg></div>
-<p class="kicker" data-hi="सादर आमंत्रण">RSVP</p>
 <h2 data-hi="क्या आप आएँगे?">Will you join us?</h2>
 <p data-hi="हमें बताइए कि आप किन कार्यक्रमों में आ रहे हैं। आप अपनी शुभकामनाएँ भी भेज सकते हैं।">Let us know which celebrations you’ll be joining. You can send a blessing along with your reply.</p>
 <button class="primary" id="reply" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#envelope"/></svg><span data-hi="जवाब भेजें">Send your RSVP</span></button>
