@@ -151,8 +151,8 @@
 <div class="letter">
 <div class="lotus"><svg><use href="#bud"/></svg></div>
 <h2 data-hi="क्या आप आएँगे?">Will you join us?</h2>
-<p data-hi="हमें बताइए कि आप किन कार्यक्रमों में आ रहे हैं। आप अपनी शुभकामनाएँ भी भेज सकते हैं।">Let us know which celebrations you’ll be joining. You can send a blessing along with your reply.</p>
-<button class="primary" id="reply" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#envelope"/></svg><span data-hi="जवाब भेजें">Send your RSVP</span></button>
+<p data-hi="WhatsApp पर एक संदेश भेजकर बताइए कि आप आ रहे हैं। अपनी शुभकामनाएँ भी ज़रूर लिखिए।">Send us a WhatsApp message to say you’re coming. Add your blessings too.</p>
+<a class="primary" id="reply" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 20.5l1.300-4.300A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 8.500c0 4 2.500 6.500 6.500 6.500l.5-2-2-1-1 1c-1-.5-1.500-1-2-2l1-1-1-2z"/></svg><span data-hi="WhatsApp पर जवाब दें">RSVP on WhatsApp</span></a>
 </div>
 </section>
 </main>
@@ -164,28 +164,6 @@
 <p id="eventDate"></p>
 <a class="primary" id="google" target="_blank" rel="noopener noreferrer" data-hi="Google कैलेंडर में जोड़ें">Add to Google Calendar</a>
 <a class="calendar-link" id="ical" data-hi="Apple और Outlook के लिए फ़ाइल लें (.ics)">Apple Calendar / Outlook (.ics)</a>
-</dialog>
-<dialog id="response" class="panel" aria-labelledby="formTitle">
-<button class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>
-<h2 id="formTitle" data-hi="आपका जवाब">Your RSVP</h2>
-<form id="replyForm">
-<label><span data-hi="आपका नाम">Your name</span><input name="guestname" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
-<label><span data-hi="किन कार्यक्रमों में आएँगे?">Which events will you attend?</span>
-<select name="attending" required>
-<option value="" selected disabled data-hi="चुनें">Choose an option</option>
-<option value="both" data-hi="तिलक और शुभ विवाह">Both celebrations</option>
-<option value="tilak" data-hi="सिर्फ़ तिलक • 24 फ़रवरी">Tilak only · 24 February</option>
-<option value="vivah" data-hi="सिर्फ़ शुभ विवाह • 27 फ़रवरी">Shubh Vivah only · 27 February</option>
-<option value="none" data-hi="नहीं आ पाएँगे">Unable to attend</option>
-</select></label>
-<label id="countWrap"><span data-hi="आपको मिलाकर कुल कितने लोग आएँगे?">Number attending, including you</span><input type="number" name="count" min="1" max="999" inputmode="numeric" value="1" required></label>
-<label><span data-hi="शुभकामनाएँ (वैकल्पिक)">A note for us (optional)</span><textarea rows="2" maxlength="500" name="note"></textarea></label>
-<p data-hi="WhatsApp पर मुन्ना या रानी की चैट चुनकर संदेश भेजें।">On WhatsApp, select Munna or Rani’s chat and tap Send to confirm your reply.</p>
-<button class="primary" type="submit" data-hi="WhatsApp पर आगे बढ़ें">Continue to WhatsApp</button>
-<button type="button" id="copy" class="simple" data-hi="जवाब कॉपी करें">Copy reply</button>
-<div id="manualCopy" hidden><textarea aria-label="Your message" rows="4" readonly></textarea></div>
-<output id="status" aria-live="polite"></output>
-</form>
 </dialog>
 <dialog id="viewer" aria-label="Engagement photos">
 <button class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>

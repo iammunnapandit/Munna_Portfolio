@@ -5,7 +5,8 @@ const parameters=new URLSearchParams(location.search);
 const guest=Array.from((parameters.get('to')||'').trim()).slice(0,65).join('');
 const translations=all('[data-hi]').map(element=>[element,element.innerHTML]);
 const switchLanguage=$('language');
-const form=$('replyForm');
+// RSVP: WhatsApp number with country code, digits only, e.g. '919876543210'
+const whatsapp='916209149284';
 const links=$('links');
 const menu=$('menuBtn');
 const compact=matchMedia('(max-width:840px)');
@@ -85,10 +86,11 @@ function setLanguage(hindi){
   showMenu(false);
   tick();
   highlight();
-  $('status').textContent='';
-  $('manualCopy').hidden=true;
+  const reply=hi
+    ?`नमस्ते मुन्ना और रानी!${guest?` मैं ${guest}।`:''} आपकी शादी में हम ज़रूर आएँगे। आप दोनों को ढेरों शुभकामनाएँ!`
+    :`Namaste Munna & Rani!${guest?` This is ${guest}.`:''} We will be there for your wedding. Congratulations to you both!`;
+  $('reply').href=`https://wa.me/${whatsapp}?text=${encodeURIComponent(reply)}`;
 }
-if(guest)form.elements.guestname.value=guest;
 let locale=parameters.get('lang');
 try{locale=locale||localStorage.getItem('mr-language')}catch{}
 setLanguage(locale==='hi');
@@ -151,39 +153,6 @@ viewer.addEventListener('touchend',e=>{
   if(Math.abs(dx)>48&&Math.abs(dy)<Math.abs(dx)*.8)step(dx>0?-1:1);
   touch=null;
 },{passive:true});
-$('reply').onclick=()=>$('response').showModal();
-form.elements.attending.onchange=()=>{
-  const none=form.elements.attending.value==='none';
-  $('countWrap').hidden=none;
-  form.elements.count.disabled=none;
-};
-form.oninput=()=>{
-  $('status').textContent='';$('manualCopy').hidden=true;
-};
-function message(){
-  const {guestname,attending,count,note}=form.elements;
-  const title=hi?'मुन्ना और रानी, शादी की ढेरों शुभकामनाएँ!':'Dear Munna & Rani, congratulations!';
-  const choice=attending.selectedOptions[0].textContent;
-  const party=attending.value==='none'?'':(hi?'कुल लोग – ':'Guests – ')+count.value;
-  return [title,guestname.value.trim(),choice,party,note.value.trim()].filter(Boolean).join('\n');
-}
-form.onsubmit=e=>{
-  e.preventDefault();
-  window.open('https://wa.me/?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');
-};
-$('copy').onclick=async()=>{
-  if(!form.reportValidity())return;
-  try{
-    await navigator.clipboard.writeText(message());
-    $('status').textContent=hi?'जवाब कॉपी हो गया। इसे मुन्ना या रानी को भेजें।':'Reply copied. Send it to Munna or Rani.';
-  }catch{
-    $('manualCopy').hidden=false;
-    const box=$('manualCopy').querySelector('textarea');
-    box.value=message();box.select();
-    $('status').textContent=hi?'ऊपर दिया गया जवाब कॉपी करें।':'Copy the selected reply above.';
-  }
-};
-
 // ---------- Toran: marigold strands along the top ----------
 const small=()=>innerWidth<700;
 function hangToran(box,longest,shortest){
