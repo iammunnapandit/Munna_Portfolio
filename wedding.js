@@ -52,7 +52,7 @@ function tick(){
 }
 setInterval(tick,1000);
 const photos=all('button.photo img').map(el=>({src:el.getAttribute('src'),alt:el.alt}));
-photos.push({src:'/wedding/images/arrival.jpeg',alt:'A quiet moment on the way to the engagement'});
+photos.push({src:'images/arrival.jpeg',alt:'A quiet moment on the way to the engagement'});
 const alts=['गुलाब और सफ़ेद फूलों की माला पहने मुन्ना और रानी','हाथ जोड़कर स्वागत करते हुए मुन्ना और रानी','परिवार का आशीर्वाद लेते हुए','बड़ों के आशीर्वाद के साथ','परिवार के साथ आते हुए मुन्ना','सगाई के मंच पर सभी के साथ','सगाई की एक सेल्फ़ी','सगाई से पहले का एक पल'];
 function setLanguage(hindi){
   hi=hindi;
@@ -108,7 +108,7 @@ all('[data-calendar]').forEach(button=>button.onclick=()=>{
   const query=new URLSearchParams({action:'TEMPLATE',text:(hi?'मुन्ना और रानी · ':'Munna & Rani · ')+event,dates:'202702'+day+'/202702'+(Number(day)+1)});
   $('google').href='https://calendar.google.com/calendar/render?'+query;
   const file=tilak?'Munna-Rani-Tilak.ics':'Munna-Rani-Wedding.ics';
-  $('ical').href='/wedding/'+file;
+  $('ical').href=file;
   $('ical').download=file;
   $('calendar').showModal();
 });
