@@ -29,7 +29,7 @@ Open http://localhost:5173. The blog desk is at http://localhost:5173/admin and 
 3. In the Worker, Settings, Variables and secrets, add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Choose the type **Secret** for both. A plain text variable is removed at the next deploy.
 4. **Domain**: add munnakumar.in to Cloudflare and change the nameservers where the domain was bought. Then in the Worker, Settings, Domains & Routes, add the custom domains `www.munnakumar.in` and `munnakumar.in`. A hostname can't have a CNAME record when you add it, so delete Vercel's first. `munnakumar.in` sends people to `www`.
 
-Only the account in `ADMIN_EMAIL` (in `wrangler.jsonc`) can open the desk.
+Only the accounts in `ADMIN_EMAIL` (in `wrangler.jsonc`) can open the desk.
 
 ## Change things
 

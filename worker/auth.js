@@ -1,4 +1,4 @@
-// Sign-in with Google. Only ADMIN_EMAIL gets a session; the session is a signed cookie, so nothing is stored.
+// Sign-in with Google. Only the accounts in ADMIN_EMAIL get a session; the session is a signed cookie, so nothing is stored.
 import { h } from './html.js';
 
 const enc = new TextEncoder();
@@ -8,6 +8,9 @@ const DAYS = 14;
 const local = (url) => url.hostname === 'localhost' || url.hostname === '127.0.0.1';
 // On your own computer "npm run dev" has no Google keys, so it uses a fixed one. This branch is not in the live build.
 const secret = (env) => env.GOOGLE_CLIENT_SECRET || (import.meta.env.DEV ? 'only-on-this-computer' : '');
+
+// One address, or several with commas between them.
+const owners = (env) => env.ADMIN_EMAIL.toLowerCase().split(',').map((e) => e.trim()).filter(Boolean);
 
 async function sign(env, text) {
   const key = await crypto.subtle.importKey('raw', enc.encode(`session:${secret(env)}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -32,7 +35,7 @@ export async function admin(request, env) {
   if (!body || !mac || !secret(env) || !same(mac, await sign(env, body))) return null;
   try {
     const { email, until } = JSON.parse(unb64(body));
-    return until > Date.now() && email === env.ADMIN_EMAIL.toLowerCase() ? email : null;
+    return until > Date.now() && owners(env).includes(email) ? email : null;
   } catch { return null; }
 }
 
@@ -55,11 +58,11 @@ export async function auth(request, env, url) {
     if (!r.ok) return go('/admin?problem=again', clear);
     // The token comes straight from Google over HTTPS, so its contents can be trusted as they are.
     const who = JSON.parse(unb64((await r.json()).id_token.split('.')[1]));
-    const ok = who.aud === env.GOOGLE_CLIENT_ID && who.email_verified && who.email?.toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
+    const ok = who.aud === env.GOOGLE_CLIENT_ID && who.email_verified && owners(env).includes(who.email?.toLowerCase());
     return ok ? go('/admin', clear, await session(env, who.email.toLowerCase())) : go('/admin?problem=account', clear);
   }
   if (url.pathname === '/auth/logout' && request.method === 'POST') return go('/', cookie('mk_session', '', 0));
-  if (import.meta.env.DEV && url.pathname === '/auth/dev' && request.method === 'POST' && local(url)) return go('/admin', await session(env, env.ADMIN_EMAIL.toLowerCase()));
+  if (import.meta.env.DEV && url.pathname === '/auth/dev' && request.method === 'POST' && local(url)) return go('/admin', await session(env, owners(env)[0]));
   return go('/admin');
 }
 

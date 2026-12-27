@@ -14,8 +14,8 @@
   "kv_namespaces": [{ "binding": "MEDIA" }],
   "vars": {
     "SITE": "https://www.munnakumar.in",
-    // Only this Google account can open /admin.
-    "ADMIN_EMAIL": "munnapandit2002@gmail.com"
+    // Only these Google accounts can open /admin. Put a comma between them.
+    "ADMIN_EMAIL": "munnapandit2002@gmail.com, munnamkpandit@gmail.com"
   },
   "observability": { "enabled": true }
 }
