@@ -37,6 +37,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
+.nb { white-space: nowrap; }
 a { color: inherit; }
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; }

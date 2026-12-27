@@ -62,7 +62,8 @@ export function render(doc, { lang = 'en' } = {}) {
         const { src, alt, caption, width, height } = n.attrs ?? {};
         if (!/^\/media\//.test(src ?? '')) return '';
         pictures.push({ src, alt: alt ?? '' });
-        return `<figure><img src="${esc(src)}" alt="${esc(alt)}"${width && height ? ` width="${Number(width)}" height="${Number(height)}"` : ''} loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+        const fit = Math.min(1, 720 / height); // tall pictures are shown at most 720 high, and the page keeps the right space before they load
+        return `<figure><img src="${esc(src)}" alt="${esc(alt)}"${width && height ? ` width="${Math.round(width * fit)}" height="${Math.round(height * fit)}"` : ''} loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
       }
       case 'video': {
         const id = String(n.attrs?.id ?? '');

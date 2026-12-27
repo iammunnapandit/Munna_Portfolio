@@ -3,9 +3,12 @@ import { h, raw, esc } from './html.js';
 import { day, iso, words } from './words.js';
 import { person } from '../src/content.js';
 
-export const author = (site) => ({ '@type': 'Person', '@id': `${site}/#munna`, name: 'Munna Kumar', url: `${site}/about`, jobTitle: 'Dynamics 365 Finance & Operations consultant', image: `${site}/images/munna-kumar.webp`, sameAs: [person.linkedin, person.github, person.youtube] });
+export const author = (site) => ({ '@type': 'Person', '@id': `${site}/#munna`, name: 'Munna Kumar', url: `${site}/about`, jobTitle: 'Dynamics 365 Finance & Operations consultant', image: `${site}/images/munna-sticker.webp`, sameAs: [person.linkedin, person.github, person.youtube] });
 const crumbs = (site, list) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })) });
 const to = (p) => `/blog/${p.slug}`;
+// Exam codes such as AI-901 stay in one piece at the end of a line.
+const codes = (html) => raw(html.replace(/\b[A-Z]{2,3}-\d{3}\b(?![^<]*>)/g, '<span class="nb">$&</span>'));
+const line = (text) => codes(esc(text));
 const colours = ['sun', 'mint', 'pink', 'sky', 'lilac'];
 const colour = (s) => colours[[...String(s)].reduce((n, c) => n + c.codePointAt(0), 0) % colours.length];
 
@@ -16,12 +19,12 @@ const picture = (p, eager) => (p.cover
 
 const row = (p, first) => h`<li class="row${first && ' first'}" lang="${p.lang}">
   <p class="row-date"><time datetime="${iso(p.publish_at)}">${day(p.publish_at, p.lang)}</time></p>
-  <div class="row-text"><h2><a href="${to(p)}">${p.title}</a></h2><p>${p.description}</p>
+  <div class="row-text"><h2><a href="${to(p)}">${line(p.title)}</a></h2><p>${line(p.description)}</p>
   <p class="meta">${p.topic && h`<a class="tag ${colour(p.topic)}" href="/blog/topic/${p.topic_slug}">${p.topic}</a>`}<span>${words[p.lang].min(p.minutes)}</span></p></div>
   <a class="row-pic" href="${to(p)}" tabindex="-1" aria-hidden="true">${picture(p, first)}</a>
 </li>`;
 
-const card = (p) => h`<li class="leaf" lang="${p.lang}"><a href="${to(p)}"><span class="leaf-pic">${picture(p)}</span><span class="leaf-text"><b>${p.title}</b><small>${day(p.publish_at, p.lang)}, ${words[p.lang].min(p.minutes)}</small></span></a></li>`;
+const card = (p) => h`<li class="leaf" lang="${p.lang}"><a href="${to(p)}"><span class="leaf-pic">${picture(p)}</span><span class="leaf-text"><b>${line(p.title)}</b><small>${day(p.publish_at, p.lang)}, ${words[p.lang].min(p.minutes)}</small></span></a></li>`;
 
 export function listPage(site, { posts, more, page, topics, topic, q }) {
   const base = topic ? `/blog/topic/${topic.topic_slug}` : '/blog';
@@ -60,7 +63,7 @@ export function postPage(site, p, related, { preview = false } = {}) {
   const at = p.publish_at ?? p.updated_at;
   const toc = JSON.parse(p.toc || '[]');
   const image = p.share_image || p.cover || '/images/share.jpg';
-  const contents = toc.length > 1 && h`<ol>${toc.map((x) => h`<li${x.level === 3 && raw(' class="sub"')}><a href="#${x.id}">${x.text}</a></li>`)}</ol>`;
+  const contents = toc.length > 1 && h`<ol>${toc.map((x) => h`<li${x.level === 3 && raw(' class="sub"')}><a href="#${x.id}">${line(x.text)}</a></li>`)}</ol>`;
   return {
     title: `${p.seo_title || p.title} | Munna Kumar`, shareTitle: p.title, description: p.description, path: to(p), here: '/blog', lang: p.lang, type: 'article', image, ads: true, noindex: preview,
     extra: h`<meta property="article:published_time" content="${iso(at)}" />${p.revised_at && h`<meta property="article:modified_time" content="${iso(p.revised_at)}" />`}<meta name="author" content="Munna Kumar" />`,
@@ -75,14 +78,14 @@ export function postPage(site, p, related, { preview = false } = {}) {
     body: h`${preview && h`<p class="preview">${t.draft}</p>`}<article class="wrap post" data-post>
       <header class="post-head">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">${t.home}</a></li><li><a href="/blog">${t.blog}</a></li>${p.topic && h`<li><a href="/blog/topic/${p.topic_slug}">${p.topic}</a></li>`}</ol>
-        <h1 class="title">${p.title}</h1>
-        <p class="lead">${p.description}</p>
+        <h1 class="title">${line(p.title)}</h1>
+        <p class="lead">${line(p.description)}</p>
         <p class="by"><img src="/images/munna-face.webp" width="52" height="52" alt="" /><span><a href="/about" rel="author">Munna Kumar</a><small><time datetime="${iso(at)}">${day(at, p.lang)}</time>${p.revised_at && h`, ${t.updated} <time datetime="${iso(p.revised_at)}">${day(p.revised_at, p.lang)}</time>`}, ${t.min(p.minutes)}</small></span></p>
       </header>
       ${p.cover && h`<figure class="cover-pic"><i class="tape"></i><img src="${p.cover}" width="${p.cover_w || 1200}" height="${p.cover_h || 675}" alt="${p.cover_alt}" fetchpriority="high" /></figure>`}
       <div class="post-grid${!contents && ' plain'}">
         ${contents && h`<aside class="contents"><details><summary>${t.contents}</summary>${contents}</details></aside>`}
-        <div class="prose">${raw(p.html)}</div>
+        <div class="prose">${codes(p.html)}</div>
       </div>
       <footer class="post-foot">
         <div class="share"><h2>${t.share}</h2><div>

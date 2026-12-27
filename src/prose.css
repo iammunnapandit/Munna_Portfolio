@@ -15,7 +15,7 @@
 .prose blockquote { margin-inline: 0; padding: 20px 26px; font: 500 1.15rem/1.6 var(--text); color: var(--ink); background: var(--sun); border: 3px solid var(--ink); border-radius: 4px 14px 14px; box-shadow: 5px 5px 0 var(--ink); }
 [data-theme='dark'] .prose blockquote { box-shadow: 5px 5px 0 #ffffff40; } .prose blockquote > * + * { margin-top: .7em; }
 .prose hr { height: 14px; margin-block: 2.6em; border: 0; background: radial-gradient(circle at 7px 7px, var(--coral) 5px, transparent 5.6px) 50% 0 / 34px 14px repeat-x; width: 102px; margin-inline: auto; }
-.prose img { width: auto; max-width: 100%; max-height: 720px; margin-inline: auto; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
+.prose img { margin-inline: auto; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
 [data-theme='dark'] .prose img { border-color: #ffffff59; }
 .prose figure { margin-block: 2em; } .prose figcaption { margin-top: 12px; font-size: 1rem; line-height: 1.5; color: var(--soft); text-align: center; }
 
