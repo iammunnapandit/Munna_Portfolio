@@ -19,7 +19,7 @@ const Wall = ({ list, className }) => (
 
 export default function Certificates() {
   return (
-    <section className="certs paper" id="certificates">
+    <section className="certs" id="certificates">
       <Torn seed={59} />
       <div className="wrap">
         <div className="head">

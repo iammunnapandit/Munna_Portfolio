@@ -2,6 +2,7 @@ import { cpSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { cloudflare } from '@cloudflare/vite-plugin';
 
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.ics': 'text/calendar' };
 
@@ -23,11 +24,19 @@ function weddingSite() {
         res.end(readFileSync(file));
       });
     },
-    closeBundle() { cpSync(root, resolve('dist/wedding'), { recursive: true }); },
+    closeBundle() { if (this.environment.name === 'client') cpSync(root, resolve('dist/client/wedding'), { recursive: true }); },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), weddingSite()],
-  build: { chunkSizeWarningLimit: 1200 },
+  plugins: [weddingSite(), react(), cloudflare()],
+  environments: {
+    client: {
+      build: {
+        chunkSizeWarningLimit: 1500,
+        // index: the portfolio. shell: every blog page. desk: where posts are written.
+        rolldownOptions: { input: { index: 'index.html', shell: 'shell.html', desk: 'desk.html' } },
+      },
+    },
+  },
 });

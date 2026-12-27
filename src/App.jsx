@@ -9,8 +9,8 @@ import Skills from './components/Skills.jsx';
 import RunMe from './components/RunMe.jsx';
 import Projects from './components/Projects.jsx';
 import OrderDemo from './components/OrderDemo.jsx';
+import LatestPosts from './components/LatestPosts.jsx';
 import Certificates from './components/Certificates.jsx';
-import Teach from './components/Teach.jsx';
 import Words from './components/Words.jsx';
 import Contact from './components/Contact.jsx';
 import Pen from './components/Pen.jsx';
@@ -38,7 +38,7 @@ export default function App() {
         <Projects />
         <OrderDemo />
         <Certificates />
-        <Teach />
+        <LatestPosts />
         <Words />
       </main>
       <Contact />

@@ -1,0 +1,11 @@
+/* Hindi letters for blog posts. The browser downloads these only when a page has Devanagari on it. */
+@font-face { font-family: 'Khand'; src: url('./fonts/khand-hindi.woff2') format('woff2'); font-weight: 700 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Mukta'; src: url('./fonts/mukta-hindi.woff2') format('woff2'); font-weight: 400 500; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Mukta'; src: url('./fonts/mukta-hindi-bold.woff2') format('woff2'); font-weight: 600 800; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+
+:root {
+  --display: 'Archivo Condensed', 'Khand', 'Arial Narrow', Impact, sans-serif;
+  --text: 'Hanken', 'Mukta', 'Segoe UI', 'Nirmala UI', Arial, sans-serif;
+}
+body { font-family: var(--text); }
+:lang(hi) { --hand: 'Khand', 'Kalam', 'Nirmala UI', cursive; }

@@ -93,12 +93,6 @@ export const certificates = {
   ],
 };
 
-export const teaching = {
-  when: '18 September 2025, my first public class',
-  topics: ['How D365 F&O fits together', 'Development tools and deployment', 'Models, packages and the AOT', 'X++ basics: variables, data types and classes'],
-  video: { id: 'YdT1ne4VpQA', title: 'D365 F&O technical demo class' },
-};
-
 // Short lines from my LinkedIn recommendations.
 export const words = {
   all: 'https://www.linkedin.com/in/immunnapandit/details/recommendations/',

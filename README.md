@@ -1,22 +1,43 @@
 # munnakumar.in
 
-| Address | Source |
+| Address | Where it comes from |
 | --- | --- |
-| munnakumar.in | React portfolio in `src/` |
-| munnakumar.in/wedding | Plain HTML wedding invitation in `wedding/`, copied into the build as it is |
+| `/` | React portfolio in `src/` |
+| `/blog`, `/about`, `/contact`, `/privacy`, `/terms` | Backend in `worker/` |
+| `/admin` | The blog desk in `src/admin/`, where posts are written |
+| `/wedding` | Plain HTML invitation in `wedding/`, copied into the build as it is |
 
-## Run it
+Posts are kept in Cloudflare D1 (a database) and pictures in Cloudflare KV. They are not in this repository, so publishing a post needs no commit.
+
+## Run it on your computer
+
+Needs Node 22.19 or newer (`node -v` shows yours).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 for the portfolio and http://localhost:5173/wedding for the invitation.
+Open http://localhost:5173. The blog desk is at http://localhost:5173/admin and needs no Google sign-in there. Posts you write on your computer stay on your computer.
 
-## Change the content
+## Put it on Cloudflare
 
-All portfolio text (intro, skills, experience, projects, certificates, links) is in `src/content.js`.
+1. **Cloudflare**: Workers & Pages, Create application, GitHub, choose this repository. Name `munnakumar`, build command `npm run build`, deploy command `npx wrangler deploy`. The first deploy creates the database and the picture store.
+2. **Google sign-in**: in Google Cloud, Google Auth Platform, make a client of type Web application. Add these as Authorized redirect URIs:
+   - `https://www.munnakumar.in/auth/callback`
+   - `https://munnakumar.<your-subdomain>.workers.dev/auth/callback` (for trying it before the domain moves)
+3. In the Worker, Settings, Variables and secrets, add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Choose the type **Secret** for both. A plain text variable is removed at the next deploy.
+4. **Domain**: add munnakumar.in to Cloudflare and change the nameservers where the domain was bought. Then in the Worker, Settings, Domains & Routes, add the custom domains `www.munnakumar.in` and `munnakumar.in`. A hostname can't have a CNAME record when you add it, so delete Vercel's first. `munnakumar.in` sends people to `www`.
+
+Only the account in `ADMIN_EMAIL` (in `wrangler.jsonc`) can open the desk.
+
+## Change things
+
+| What | Where |
+| --- | --- |
+| Portfolio text | `src/content.js` |
+| About, Contact, Privacy, Terms | `worker/info.js` |
+| How a post looks | `src/prose.css` and `src/blog/blog.css` |
+| AdSense ID and Search Console code | `/admin/settings` on the live site |
+
 Certificate PDFs are in `public/certificates/`, named after the exam code.
-
-Pushing to `main` deploys to Vercel.

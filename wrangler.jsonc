@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "munnakumar",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    // Only these addresses run the backend. Everything else is a plain file, served straight away.
+    "run_worker_first": ["/", "/shell", "/desk", "/admin*", "/auth/*", "/api/*", "/blog*", "/media/*", "/about", "/contact", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/rss.xml", "/ads.txt"]
+  },
+  // No ids here on purpose: the first deploy creates the database and the photo store.
+  "d1_databases": [{ "binding": "DB", "database_name": "munnakumar-blog" }],
+  "kv_namespaces": [{ "binding": "MEDIA" }],
+  "vars": {
+    "SITE": "https://www.munnakumar.in",
+    // Only this Google account can open /admin.
+    "ADMIN_EMAIL": "munnapandit2002@gmail.com"
+  },
+  "observability": { "enabled": true }
+}

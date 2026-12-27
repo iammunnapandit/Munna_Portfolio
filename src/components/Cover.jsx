@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
-const root = document.documentElement;
-
 // A notebook cover that opens on the first visit of a session. A click or a scroll opens it sooner.
+// index.html adds `covered` for a first visit; without it the CSS keeps the cover hidden.
 export default function Cover() {
-  const [state, setState] = useState(() => (root.classList.contains('covered') ? 'closed' : 'gone'));
+  const [state, setState] = useState('closed');
 
   useEffect(() => {
+    const root = document.documentElement;
     if (state === 'closed') {
+      if (!root.classList.contains('covered')) { setState('gone'); return; }
       const open = () => setState('open');
       const t = setTimeout(open, 1650);
       const on = ['pointerdown', 'wheel', 'keydown', 'touchmove'];

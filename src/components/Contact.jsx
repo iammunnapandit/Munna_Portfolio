@@ -25,6 +25,7 @@ export default function Contact() {
             <a className="button paper-button" href={person.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
           </div>
         </div>
+        <ul className="foot-links"><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
         <p className="foot">© 2026 Munna Kumar</p>
       </div>
     </footer>

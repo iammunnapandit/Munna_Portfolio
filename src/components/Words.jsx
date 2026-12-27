@@ -2,7 +2,7 @@ import { words } from '../content.js';
 
 export default function Words() {
   return (
-    <section className="words paper" id="words">
+    <section className="words" id="words">
       <div className="wrap">
         <h2>What <mark>teammates</mark> say</h2>
         <ul className="chits">
