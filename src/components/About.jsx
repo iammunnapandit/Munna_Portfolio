@@ -4,6 +4,7 @@ export default function About() {
   return (
     <section className="about wrap" id="about">
       <h2>I speak <mark>ERP</mark> and I speak <mark>React</mark></h2>
+      <p className="hand also">also Bhojpuri, Hindi and English</p>
       <div className="desk">
         <div className="page">
           <span className="rings" aria-hidden="true" />

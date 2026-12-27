@@ -1,4 +1,5 @@
 import { person } from '../content.js';
+import Logo from './Logo.jsx';
 import { Arrow, Burst, Chai, Database, Pointer } from './Doodles.jsx';
 
 const stickers = [['X++', 'mint'], ['Dynamics 365', 'sky'], ['React', 'pink'], ['Azure', 'sun']];
@@ -16,6 +17,15 @@ function pick(e) {
   el.addEventListener('pointerup', drop, { once: true });
   el.addEventListener('pointercancel', drop, { once: true });
 }
+
+// The photo leans a little towards the mouse.
+function lean(e) {
+  if (e.pointerType !== 'mouse') return;
+  const el = e.currentTarget, b = el.getBoundingClientRect();
+  el.style.setProperty('--x', ((e.clientX - b.left) / b.width - 0.5).toFixed(3));
+  el.style.setProperty('--y', ((e.clientY - b.top) / b.height - 0.5).toFixed(3));
+}
+const level = (e) => { e.currentTarget.style.setProperty('--x', 0); e.currentTarget.style.setProperty('--y', 0); };
 
 export default function Hero() {
   return (
@@ -37,10 +47,9 @@ export default function Hero() {
             <a className="scribble" href="#contact">or say hello</a>
           </div>
         </div>
-        <figure className="me">
-          <i className="tape" />
+        <figure className="me" onPointerMove={lean} onPointerLeave={level}>
           <div className="me-card"><img src="/images/munna-sticker.webp" width="872" height="1010" alt="Munna Kumar in a navy blazer and white shirt" fetchPriority="high" /></div>
-          <figcaption>{person.now}</figcaption>
+          <figcaption>{person.now.role} <Logo name={person.now.org} file={person.now.logo} /></figcaption>
           <Burst className="d-burst" />
           <Chai className="d-chai" />
         </figure>

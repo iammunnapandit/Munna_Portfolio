@@ -1,4 +1,5 @@
 import { experience } from '../content.js';
+import Logo from './Logo.jsx';
 import { Tick, Torn } from './Doodles.jsx';
 
 export default function Experience() {
@@ -15,9 +16,10 @@ export default function Experience() {
             <li key={j.org} className={`file ${j.color}`} style={{ '--i': i }}>
               <span className="tab">{j.when}</span>
               <div className="folder">
+                <div className="logo-card"><i className="tape" /><Logo name={j.org} file={j.logo} /></div>
                 <div>
                   <h3>{j.title}</h3>
-                  <p className="hand">{j.org}</p>
+                  {j.place && <p className="hand">{j.place}</p>}
                   {j.now && <span className="stamp">I’m here now</span>}
                 </div>
                 <ul className="ticks">{j.points.map((p, n) => <li key={p} style={{ '--n': n }}><Tick />{p}</li>)}</ul>

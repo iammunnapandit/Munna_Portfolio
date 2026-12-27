@@ -22,6 +22,7 @@ export default function Contact() {
             <button className="button" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
             <a className="button paper-button" href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="button paper-button" href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="button paper-button" href={person.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
           </div>
         </div>
         <p className="foot">© 2026 Munna Kumar</p>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { featured, projects } from '../content.js';
-import { art } from './Doodles.jsx';
+import { building, featured, projects } from '../content.js';
+import { art, Torn } from './Doodles.jsx';
+import Video from './Video.jsx';
 
 const Code = ({ href, name }) => <a className="button small paper-button" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} code on GitHub`}>Code on GitHub</a>;
 
@@ -8,9 +9,20 @@ export default function Projects() {
   const [front, setFront] = useState(0);
   const n = featured.shots.length;
   return (
-    <section className="projects wrap" id="projects">
+    <section className="projects paper" id="projects">
+      <Torn seed={37} />
+      <div className="wrap">
       <h2>Things I’ve <mark>built</mark></h2>
       <div className="feature">
+        <Video {...building.video} />
+        <div className="feature-copy">
+          <h3>{building.name}</h3>
+          <p>{building.text}</p>
+          <ul className="tags">{building.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+          <span className="stamp">{building.status}</span>
+        </div>
+      </div>
+      <div className="feature flip">
         <button className="prints" onClick={() => setFront((front + 1) % n)} aria-label={`Showing ${featured.shots[front].label}. Show the next screenshot`}>
           {featured.shots.map((s, i) => (
             <span key={s.src} className="print" data-at={(i - front + n) % n}>
@@ -41,6 +53,7 @@ export default function Projects() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }
