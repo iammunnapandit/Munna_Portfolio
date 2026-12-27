@@ -1,61 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
+import { Browser, Database, Invoice, Torn } from './Doodles.jsx';
 
-const items = [{ id: 'D0011', name: 'Desk lamp' }, { id: 'D0024', name: 'Office chair' }, { id: 'D0037', name: 'Filing cabinet' }];
-const DONE = 3, PACE = 1200;
+const items = ['Desk lamp', 'Office chair', 'Filing cabinet'];
+const stops = [
+  { Pic: Browser, title: 'React app', note: 'sends the request' },
+  { Pic: Invoice, title: 'X++ service', note: 'checks it and creates the order' },
+  { Pic: Database, title: 'Dynamics 365', note: 'has the sales order' },
+];
+const PACE = 1100;
 
 export default function OrderDemo() {
   const [item, setItem] = useState(items[1]);
   const [qty, setQty] = useState(4);
   const [step, setStep] = useState(0);
-  const [open, setOpen] = useState(0);
-  const [order, setOrder] = useState(null);
+  const [slip, setSlip] = useState(null);
   const count = useRef(1041), timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const running = step > 0 && step < 4;
 
-  const running = step > 0 && step < DONE;
-  const go = (n) => { setStep(n); setOpen(n); };
   function place(e) {
     e.preventDefault();
-    timers.current.forEach(clearTimeout);
+    if (running) return;
     count.current += 1;
-    setOrder({ item, qty, number: `SO-00${count.current}` });
-    go(1);
-    timers.current = [2, 3].map((n) => setTimeout(() => go(n), PACE * (n - 1)));
+    setSlip({ item, qty, number: `SO-00${count.current}` });
+    setStep(1);
+    timers.current = [2, 3, 4].map((s) => setTimeout(() => setStep(s), PACE * (s - 1)));
   }
-  const sent = order ?? { item, qty };
-  const steps = [
-    { title: 'The web app sends the order', note: 'A React form calls a custom service', body: <pre><code>{`POST /api/services/WebShop/Orders/create
-
-{ "_request": {
-    "CustAccount": "US-001",
-    "ItemId": "${sent.item.id}",
-    "Qty": ${sent.qty} } }`}</code></pre> },
-    { title: 'X++ creates the order', note: 'Everything happens inside one transaction', body: <pre><code>{`ttsbegin;
-salesTable.initValue();
-salesTable.CustAccount = _request.parmCustAccount();
-salesTable.initFromCustTable();
-salesTable.insert();
-this.addLine(salesTable, _request);
-ttscommit;`}</code></pre> },
-    { title: 'Dynamics 365 has a new sales order', note: 'Ready for the sales team to work on', body: (
-      <dl>
-        <div><dt>Sales order</dt><dd>{order?.number}</dd></div>
-        <div><dt>Line</dt><dd>{sent.qty} × {sent.item.name}</dd></div>
-        <div><dt>Status</dt><dd>Open order</dd></div>
-      </dl>) },
-  ];
 
   return (
-    <section className="demo wrap" id="demo">
-      <div className="demo-panel" data-in>
-        <div className="demo-copy">
-          <h2>See how an integration works</h2>
-          <p>Place a sample order and follow it from a web page into Dynamics 365. Nothing is really sent.</p>
-          <form onSubmit={place}>
-            <label>Item
-              <select value={item.id} onChange={(e) => setItem(items.find((i) => i.id === e.target.value))}>
-                {items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-              </select>
+    <section className="demo" id="demo">
+      <Torn seed={41} />
+      <div className="wrap">
+        <div className="head">
+          <h2>Place an order, watch it travel</h2>
+          <p className="hand">a tiny version of the integrations I build.{' '}<br />nothing is really sent</p>
+        </div>
+        <div className="bench">
+          <form className="pad" onSubmit={place}>
+            <label><span>Item</span>
+              <select value={item} onChange={(e) => setItem(e.target.value)}>{items.map((i) => <option key={i}>{i}</option>)}</select>
             </label>
             <div className="qty" role="group" aria-label="Quantity">
               <span>Quantity</span>
@@ -63,20 +46,32 @@ ttscommit;`}</code></pre> },
               <output>{qty}</output>
               <button type="button" aria-label="One more" onClick={() => setQty(Math.min(99, qty + 1))}>+</button>
             </div>
-            <button className="button" disabled={running}>{running ? 'Sending…' : 'Place order'}</button>
+            <button className="button" aria-disabled={running}>{running ? 'On its way' : step === 4 ? 'Order again' : 'Place order'}</button>
           </form>
+          <ol className="route" data-step={step}>
+            {stops.map(({ Pic, title, note }, i) => (
+              <li key={title} className={step > i ? 'on' : ''}><span className="stop"><Pic /></span><b>{title}</b><small>{note}</small></li>
+            ))}
+            <li className="packet" aria-hidden="true">{'{ order }'}</li>
+          </ol>
+          <div className={`printer ${running ? 'busy' : step === 4 ? 'done' : ''}`} aria-live="polite">
+            <i className="slot" />
+            <div className="paper-out">
+              {step === 4 && slip && (
+                <div className="receipt" key={slip.number}>
+                  <b>{slip.number}</b>
+                  <dl>
+                    <div><dt>Item</dt><dd>{slip.item}</dd></div>
+                    <div><dt>Quantity</dt><dd>{slip.qty}</dd></div>
+                    <div><dt>Status</dt><dd>Open order</dd></div>
+                  </dl>
+                  <i className="bars" />
+                </div>
+              )}
+              {step < 4 && <p className="hand">{running ? 'wait for it…' : 'your sales order prints here'}</p>}
+            </div>
+          </div>
         </div>
-        <ol className="steps" aria-live="polite">
-          {steps.map((s, i) => {
-            const n = i + 1, reached = step >= n;
-            return (
-              <li key={s.title} className={`${reached ? 'reached' : ''} ${open === n ? 'open' : ''}`}>
-                <button disabled={!reached} aria-expanded={open === n} onClick={() => setOpen(open === n ? 0 : n)}><i>{n}</i><span>{s.title}<small>{s.note}</small></span></button>
-                <div className="fold" inert={open !== n}><div>{s.body}</div></div>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );

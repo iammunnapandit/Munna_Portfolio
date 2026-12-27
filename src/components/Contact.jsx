@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { person } from '../content.js';
-import { Line } from './Icon.jsx';
+import { Chai, Torn } from './Doodles.jsx';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -10,20 +10,21 @@ export default function Contact() {
   }
   return (
     <footer className="contact" id="contact">
+      <Torn seed={83} />
       <div className="wrap">
-        <div className="contact-panel">
-        <h2>Let’s work together</h2>
-        <p>Have a Dynamics 365 project, a web app to build, or a role to fill? Send me an email and I’ll get back to you.</p>
-        <div className="mail">
-          <a href={`mailto:${person.email}`}>{person.email}</a>
-          <button onClick={copy} aria-live="polite"><Line name="copy" />{copied ? 'Copied' : 'Copy'}</button>
+        <h2>Stuck on something? <span>Write to me.</span></h2>
+        <div className="envelope">
+          <div className="stamp-paper"><Chai /><span>India</span></div>
+          <svg className="postmark" viewBox="0 0 200 90" fill="none" aria-hidden="true"><circle cx="45" cy="45" r="36" /><circle cx="45" cy="45" r="25" /><path d="M86 24c14-9 28 9 42 0s28 9 42 0 20 4 26 0M88 39c14-9 28 9 42 0s28 9 42 0 18 4 24 0M88 54c14-9 28 9 42 0s28 9 42 0 18 4 24 0M86 69c14-9 28 9 42 0s28 9 42 0 20 4 26 0" /></svg>
+          <p className="hand">To: Munna Kumar</p>
+          <a className="email" href={`mailto:${person.email}`}>{person.email}</a>
+          <div className="actions">
+            <button className="button" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
+            <a className="button paper-button" href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a className="button paper-button" href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
-        </div>
-        <div className="foot">
-          <span>{person.name}</span>
-          <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
+        <p className="foot">© 2026 Munna Kumar</p>
       </div>
     </footer>
   );

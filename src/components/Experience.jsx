@@ -1,18 +1,26 @@
 import { experience } from '../content.js';
+import { Tick, Torn } from './Doodles.jsx';
 
 export default function Experience() {
   return (
-    <section className="experience" id="experience">
+    <section className="work" id="experience">
+      <Torn seed={11} />
       <div className="wrap">
-        <h2 data-in>Experience</h2>
-        <ol>
-          {experience.map((e) => (
-            <li key={e.when} className={e.now ? 'now' : ''} data-in>
-              <p className="when">{e.when}</p>
-              <div>
-                <h3>{e.title}</h3>
-                <p className="org">{e.org}</p>
-                <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <div className="head">
+          <h2>Where I’ve worked</h2>
+          <p className="hand">keep scrolling,{' '}<br />the files stack up</p>
+        </div>
+        <ol className="files">
+          {experience.map((j, i) => (
+            <li key={j.org} className={`file ${j.color}`} style={{ '--i': i }}>
+              <span className="tab">{j.when}</span>
+              <div className="folder">
+                <div>
+                  <h3>{j.title}</h3>
+                  <p className="hand">{j.org}</p>
+                  {j.now && <span className="stamp">I’m here now</span>}
+                </div>
+                <ul className="ticks">{j.points.map((p, n) => <li key={p} style={{ '--n': n }}><Tick />{p}</li>)}</ul>
               </div>
             </li>
           ))}

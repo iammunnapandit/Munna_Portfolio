@@ -1,33 +1,51 @@
-import { person, stats } from '../content.js';
-import { Line, Logo } from './Icon.jsx';
+import { person } from '../content.js';
+import { Arrow, Burst, Chai, Database, Pointer } from './Doodles.jsx';
 
-const [before, accent, after] = person.headline;
+const stickers = [['X++', 'mint'], ['Dynamics 365', 'sky'], ['React', 'pink'], ['Azure', 'sun']];
+
+// The stickers can be picked up and moved with a mouse.
+function pick(e) {
+  if (e.pointerType !== 'mouse') return;
+  const el = e.currentTarget, x0 = e.clientX - (el.dx || 0), y0 = e.clientY - (el.dy || 0);
+  e.preventDefault();
+  el.setPointerCapture(e.pointerId);
+  el.classList.add('held');
+  const move = (m) => { el.dx = m.clientX - x0; el.dy = m.clientY - y0; el.style.translate = `${el.dx}px ${el.dy}px`; };
+  const drop = () => { el.classList.remove('held'); el.removeEventListener('pointermove', move); };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', drop, { once: true });
+  el.addEventListener('pointercancel', drop, { once: true });
+}
 
 export default function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="wrap hero-grid">
+      <div className="wrap">
         <div className="hero-copy">
-          <h1>{before}<span>{accent}</span>{after}</h1>
-          <p>{person.intro}</p>
-          <div className="actions">
-            <a className="button" href="#projects">See my projects</a>
-            <a className="button ghost" href="#experience">My experience</a>
+          <p className="hello"><span lang="hi">नमस्ते!</span> I’m <Arrow /></p>
+          <div className="name">
+            <h1 aria-label={`${person.first} ${person.last}`}>
+              {[...person.first].map((l, i) => <span key={i} style={{ '--i': i }} aria-hidden="true">{l}</span>)}
+              <em aria-hidden="true">{person.last}</em>
+            </h1>
+            <svg className="swoosh" viewBox="0 0 700 40" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M8 24C160 6 420 4 690 14 520 14 330 20 196 34" pathLength="1" /></svg>
+            {stickers.map(([t, c], i) => <span key={t} className={`sticker s${i + 1} ${c}`} style={{ '--i': i }} onPointerDown={pick}>{t}</span>)}
           </div>
-          <dl className="stats">
-            {stats.map((s) => <div key={s.big}><dt>{s.small}</dt><dd>{s.big}</dd></div>)}
-          </dl>
+          <p className="intro">{person.intro}</p>
+          <div className="actions">
+            <a className="button" href="#projects">See my work</a>
+            <a className="scribble" href="#contact">or say hello</a>
+          </div>
         </div>
-        <div className="portrait">
-          <div className="orbit" aria-hidden="true" />
-          <div className="disc"><img src="/images/munna-kumar.webp" width="1138" height="1365" alt="Munna Kumar in a navy blazer and white shirt" fetchPriority="high" /></div>
-          <span className="chip c1" aria-hidden="true"><Logo name="React" /></span>
-          <span className="chip c2" aria-hidden="true">X++</span>
-          <span className="chip c3" aria-hidden="true"><Logo name="Python" /></span>
-          <span className="chip c4" aria-hidden="true"><Logo name="Node.js" /></span>
-          <pre className="snippet" aria-hidden="true"><em>ttsbegin</em>;{'\n'}salesTable.<q>insert</q>();{'\n'}<em>ttscommit</em>;</pre>
-          <p className="badge"><Line name="shield" /><span><b>Microsoft certified</b>D365, Azure, Power Platform</span></p>
-        </div>
+        <figure className="me">
+          <i className="tape" />
+          <div className="me-card"><img src="/images/munna-sticker.webp" width="872" height="1010" alt="Munna Kumar in a navy blazer and white shirt" fetchPriority="high" /></div>
+          <figcaption>{person.now}</figcaption>
+          <Burst className="d-burst" />
+          <Chai className="d-chai" />
+        </figure>
+        <Database className="d-db" />
+        <Pointer className="d-pointer" />
       </div>
     </section>
   );

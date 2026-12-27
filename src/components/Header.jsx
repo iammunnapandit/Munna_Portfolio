@@ -1,28 +1,49 @@
 import { useEffect, useState } from 'react';
-import { person } from '../content.js';
 
-const links = [['About', 'about'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects'], ['Certificates', 'certificates']];
+const links = [['About', 'about'], ['Experience', 'experience'], ['What I do', 'skills'], ['Projects', 'projects'], ['Certificates', 'certificates']];
+const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [moved, setMoved] = useState(false);
+  const [here, setHere] = useState('');
+  const [dark, setDark] = useState(() => saved() === 'dark');
+
   useEffect(() => {
-    const check = () => setMoved(scrollY > 12);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* private window */ }
+  }, [dark]);
+
+  useEffect(() => {
+    const spy = () => {
+      const line = innerHeight * 0.4;
+      const now = links.map(([, id]) => id).filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line).pop() ?? '';
+      const end = document.getElementById('contact')?.getBoundingClientRect().top <= line;
+      setHere(end ? '' : now);
+    };
     const esc = (e) => e.key === 'Escape' && setOpen(false);
-    check();
-    addEventListener('scroll', check, { passive: true });
+    spy();
+    addEventListener('scroll', spy, { passive: true });
     addEventListener('keydown', esc);
-    return () => { removeEventListener('scroll', check); removeEventListener('keydown', esc); };
+    return () => { removeEventListener('scroll', spy); removeEventListener('keydown', esc); };
   }, []);
+
   return (
-    <header className={`top ${moved || open ? 'moved' : ''}`}>
+    <header className="top">
       <div className="wrap">
-        <a className="brand" href="#home">{person.name}</a>
-        <button className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <a className="logo" href="#home" aria-label="Munna Kumar, back to top">MK</a>
         <nav id="links" className={open ? 'open' : ''} aria-label="Main" onClick={(e) => e.target.closest('a') && setOpen(false)}>
-          {links.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
-          <a className="button small" href="#contact">Contact me</a>
+          {links.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={here === id ? 'true' : undefined}>{label}</a>)}
+          <a className="only-menu" href="#contact">Contact me</a>
         </nav>
+        <button className="round" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light paper' : 'Switch to dark paper'}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {dark ? <path d="M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1" /> : <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />}
+          </svg>
+        </button>
+        <a className="button small" href="#contact">Contact me</a>
+        <button className="round menu" aria-expanded={open} aria-controls="links" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d={open ? 'M5 5l14 14M19 5 5 19' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
+        </button>
       </div>
     </header>
   );
