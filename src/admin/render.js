@@ -29,7 +29,7 @@ export function render(doc, { lang = 'en' } = {}) {
   const inside = (n) => (n.content ?? []).map(one).join('');
   // A list item with one line in it reads better without a paragraph around it.
   const item = (n) => { const c = n.content ?? []; return c[0]?.type === 'paragraph' && c.filter((x) => x.type === 'paragraph').length === 1 ? inside(c[0]) + c.slice(1).map(one).join('') : inside(n); };
-  const cell = (n, tag) => { const { colspan, rowspan } = n.attrs ?? {}; const c = n.content ?? []; return `<${tag}${colspan > 1 ? ` colspan="${colspan}"` : ''}${rowspan > 1 ? ` rowspan="${rowspan}"` : ''}>${c.length === 1 && c[0].type === 'paragraph' ? inside(c[0]) : inside(n)}</${tag}>`; };
+  const cell = (n, tag) => { const { colspan, rowspan } = n.attrs ?? {}; const c = n.content ?? []; return `<${tag}${colspan > 1 ? ` colspan="${colspan}"` : ''}${rowspan > 1 ? ` rowspan="${rowspan}"` : ''}>${c.length === 1 && c[0].type === 'paragraph' ? inside(c[0]) : inside(n)}</${tag.slice(0, 2)}>`; };
   function one(n) {
     switch (n.type) {
       case 'text': return words(n);
@@ -70,7 +70,13 @@ export function render(doc, { lang = 'en' } = {}) {
         if (!/^[\w-]{11}$/.test(id)) return '';
         return `<div class="clip"><button type="button" data-video="${id}" aria-label="${lang === 'hi' ? 'वीडियो चलाएँ' : 'Play the video'}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>`;
       }
-      case 'table': return `<div class="table"><table><tbody>${inside(n)}</tbody></table></div>`;
+      case 'table': {
+        // An empty corner cell means that the first column names the rows.
+        const [top, ...rows] = n.content ?? [];
+        const named = top?.content?.every((c) => c.type === 'tableHeader') && !plain(top.content[0]).trim();
+        const line = (row) => (named ? `<tr>${cell(row.content[0], 'th scope="row"')}${row.content.slice(1).map(one).join('')}</tr>` : one(row));
+        return `<div class="table"><table><tbody>${top ? one(top) : ''}${rows.map(line).join('')}</tbody></table></div>`;
+      }
       case 'tableRow': return `<tr>${inside(n)}</tr>`;
       case 'tableHeader': return cell(n, 'th');
       case 'tableCell': return cell(n, 'td');

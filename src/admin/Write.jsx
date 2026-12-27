@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { call, shareImage } from './api.js';
+import { bodyOf, empty } from './body.js';
 import { checks, missing } from './checks.js';
 import Editor from './Editor.jsx';
 import Panel, { Cover } from './Panel.jsx';
 import { render } from './render.js';
 import { slugify } from './slug.js';
 
-const empty = { title: '', description: '', seo_title: '', focus: '', lang: 'en', topic: '', slug: '', autoSlug: true, cover: '', cover_alt: '', cover_w: 0, cover_h: 0, share_image: '', doc: null, status: 'draft', publish_at: null };
 const keep = (key, value) => { try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key); } catch { /* full or private window */ } };
 const kept = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const clock = (ms) => new Date(ms).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
@@ -64,9 +64,7 @@ function Desk({ start, posts, site, go, refresh }) {
       const n = now.current;
       const edits = n.edits;
       const x = { ...n.f, ...more };
-      const out = render(x.doc ?? { type: 'doc' }, { lang: x.lang });
-      const topic = x.topic.trim();
-      const body = { ...x, topic, topic_slug: topic ? slugify(topic, 40) || 'topic-1' : '', doc: x.doc ? JSON.stringify(x.doc) : '', html: out.html, toc: out.toc, text: out.text, words: out.words, minutes: out.minutes, slug: x.slug.replace(/-+$/, ''), auto_slug: x.autoSlug, version: n.version };
+      const body = bodyOf(x, n.version);
       setState('saving');
       try {
         const { post } = await call(n.id ? `posts/${n.id}` : 'posts', { method: n.id ? 'PUT' : 'POST', body });

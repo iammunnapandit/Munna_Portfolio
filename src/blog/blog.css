@@ -18,7 +18,7 @@ main { display: block; min-height: calc(100svh - 420px); padding-block: clamp(40
 [data-theme='dark'] main .button { box-shadow: 4px 4px 0 var(--fg); }
 
 /* The list, ruled like the index page at the front of a school notebook */
-.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; }
+.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 60px; } .list-head > div { flex: 1 1 36em; } .list-head .lead { max-width: 34em; margin-top: 14px; }
 .find label { display: block; margin-bottom: 7px; font-size: .95rem; font-weight: 600; } .find div { display: flex; gap: 12px; }
 .find input { width: min(280px, 48vw); height: 44px; padding: 0 14px; font: inherit; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 10px; }
 .topics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }

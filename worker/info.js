@@ -12,7 +12,7 @@ const page = (heading, lead, body) => h`<div class="wrap info"><h1 class="title"
 
 const about = (site) => ({
   title: 'About Munna Kumar, who writes this blog', description: 'Munna Kumar is a Dynamics 365 Finance & Operations consultant from Bihar, India. What he works on and what this blog covers.', path: '/about', here: '/about',
-  data: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${site}/about`, mainEntity: author(site) }],
+  data: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${site}/about`, mainEntity: { ...author(site), knowsAbout: ['X++', 'Dynamics 365 Finance & Operations', 'OData integrations', 'Azure', 'React'], hasCredential: [...certificates.main, ...certificates.basics].map((c) => ({ '@type': 'EducationalOccupationalCredential', name: `${c.code}: ${c.name}`, credentialCategory: 'certification', url: c.link, recognizedBy: { '@type': 'Organization', name: c.code.startsWith('GH') ? 'GitHub' : 'Microsoft' } })) } }],
   body: h`<div class="wrap info"><div class="about-top"><img src="/images/munna-face.webp" width="190" height="190" alt="Munna Kumar" /><div><h1 class="title">I’m Munna</h1>
     <p class="lead">I’m a Dynamics 365 Finance & Operations consultant from Bihar, India. I write X++ at work, and React when something outside the ERP has to talk to it.</p></div></div>
     <div class="prose">
@@ -30,7 +30,7 @@ const about = (site) => ({
 });
 
 const contact = () => ({
-  title: 'Contact Munna Kumar', description: 'Email Munna Kumar with a question about a post, a correction, or a project.', path: '/contact', here: '/contact',
+  title: 'Contact Munna Kumar', description: 'Email Munna Kumar, a Dynamics 365 Finance & Operations consultant, with a question about a post, a correction or a project you’d like help with.', path: '/contact', here: '/contact',
   body: page('Write to me', 'A question about a post, a mistake you’ve spotted, or a project you’d like help with: email is the best way.', h`
     <p class="big-mail">${mail}</p>
     <h2>If it’s about a post</h2>
@@ -65,7 +65,7 @@ const privacy = (site, settings) => ({
 });
 
 const terms = () => ({
-  title: 'Terms of use | Munna Kumar', description: 'How you can use the posts and code on munnakumar.in.', path: '/terms',
+  title: 'Terms of use | Munna Kumar', description: 'How you can use the posts, code samples and pictures on munnakumar.in, in personal or paid work, and what to check before you rely on them.', path: '/terms',
   body: page('Terms of use', `Last updated ${day(updated)}`, h`
     <p>By using munnakumar.in you agree to these terms.</p>
     <h2>Using the code</h2>

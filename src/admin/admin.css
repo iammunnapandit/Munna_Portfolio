@@ -18,6 +18,7 @@ fieldset { margin: 0; padding: 0; border: 0; } legend { padding: 0; font-weight:
 
 /* List */
 .plain { max-width: 1000px; } .plain > * + * { margin-top: 26px; } .plain h1 { font: 900 clamp(2.7rem, 6vw, 4rem)/1 var(--display); text-transform: uppercase; }
+.head-buttons { display: flex; flex-wrap: wrap; gap: 14px; } @media (max-width: 560px) { .head-buttons { flex: 1 0 100%; } .head-buttons .button { flex: 1; padding-inline: 10px; white-space: nowrap; } }
 .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; } .filters button { min-height: 42px; padding: 0 15px; font-weight: 600; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 9px; } .filters button[aria-pressed='true'] { background: var(--sun); }
 .posts { background: var(--card); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; } .posts:empty { display: none; } [data-theme='dark'] .posts { border-color: #ffffff59; }

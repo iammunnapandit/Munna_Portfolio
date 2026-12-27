@@ -22,12 +22,18 @@ const Tool = ({ icon, label, on, ...rest }) => (
 );
 
 // Word, Google Docs and websites paste their own headings and pictures. Keep the words, fit them to a post.
-function tidyPaste(html) {
+export function tidyPaste(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const swap = (from, to) => doc.querySelectorAll(from).forEach((el) => { const n = doc.createElement(to); n.append(...el.childNodes); el.replaceWith(n); });
   swap('h1', 'h2'); swap('h4, h5, h6', 'h3');
   return doc.body.innerHTML;
 }
+
+export const extensions = () => [
+  StarterKit.configure({ heading: { levels: [2, 3] }, codeBlock: false, underline: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', HTMLAttributes: { target: null, rel: null } } }),
+  CodeBlockLowlight.configure({ lowlight, defaultLanguage: 'xpp', enableTabIndentation: true, tabSize: 4 }),
+  TableKit.configure({ table: { resizable: false } }), Picture, Video, Highlighter,
+];
 
 export default function Editor({ doc, lang, posts, onChange, onProblem }) {
   const [busy, setBusy] = useState(0);
@@ -65,9 +71,7 @@ export default function Editor({ doc, lang, posts, onChange, onProblem }) {
 
   const ed = useEditor({
     extensions: [
-      StarterKit.configure({ heading: { levels: [2, 3] }, codeBlock: false, underline: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', HTMLAttributes: { target: null, rel: null } } }),
-      CodeBlockLowlight.configure({ lowlight, defaultLanguage: 'xpp', enableTabIndentation: true, tabSize: 4 }),
-      TableKit.configure({ table: { resizable: false } }), Picture, Video, Highlighter,
+      ...extensions(),
       Placeholder.configure({ placeholder: 'Start writing here. Paste a picture or a YouTube link and it goes in.' }),
     ],
     content: doc,

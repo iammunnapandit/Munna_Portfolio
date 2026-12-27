@@ -39,5 +39,6 @@ Only the accounts in `ADMIN_EMAIL` (in `wrangler.jsonc`) can open the desk.
 | About, Contact, Privacy, Terms | `worker/info.js` |
 | How a post looks | `src/prose.css` and `src/blog/blog.css` |
 | AdSense ID and Search Console code | `/admin/settings` on the live site |
+| A post written somewhere else | `/admin`, then Open a draft file. It is one HTML file with the pictures inside; `src/admin/bring.js` says what it reads |
 
 Certificate PDFs are in `public/certificates/`, named after the exam code.

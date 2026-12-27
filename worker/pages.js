@@ -26,22 +26,30 @@ const row = (p, first) => h`<li class="row${first && ' first'}" lang="${p.lang}"
 
 const card = (p) => h`<li class="leaf" lang="${p.lang}"><a href="${to(p)}"><span class="leaf-pic">${picture(p)}</span><span class="leaf-text"><b>${line(p.title)}</b><small>${day(p.publish_at, p.lang)}, ${words[p.lang].min(p.minutes)}</small></span></a></li>`;
 
+// What each topic page says at the top. Other topics get a plain line.
+const about = {
+  xpp: 'X++ in Dynamics 365 Finance & Operations: batch jobs, SysOperation, queries, forms and the errors you meet on the way, with code you can use.',
+  integrations: 'Getting data in and out of Dynamics 365 Finance & Operations: OData, custom services, data entities and web apps, with requests you can copy.',
+  'microsoft-ai': 'Microsoft AI for people who build business apps: Foundry, Copilot Studio and agents, and where they fit next to Dynamics 365.',
+  certifications: 'Microsoft exams in plain words: what each one asks, what has changed and how to prepare, from AI-901 to MB-500.',
+};
+
 export function listPage(site, { posts, more, page, topics, topic, q }) {
   const base = topic ? `/blog/topic/${topic.topic_slug}` : '/blog';
   const at = (n) => `${base}${n > 1 ? `?page=${n}` : ''}${q ? `${n > 1 ? '&' : '?'}q=${encodeURIComponent(q)}` : ''}`;
   const heading = q ? `Results for “${q}”` : topic ? topic.topic : 'From my notebook';
-  const description = topic ? `Posts by Munna Kumar about ${topic.topic}.` : 'Munna Kumar writes about Dynamics 365 Finance & Operations, X++, integrations and building web apps.';
+  const description = topic ? about[topic.topic_slug] ?? `Posts about ${topic.topic} by Munna Kumar, a Dynamics 365 Finance & Operations consultant: examples, code and fixes from his notebook.` : 'Munna Kumar writes about Dynamics 365 Finance & Operations, X++, integrations and building web apps.';
   const suffix = page > 1 ? `, page ${page}` : '';
   return {
     title: `${q ? heading : topic ? `${topic.topic} posts` : 'Blog'}${suffix} | Munna Kumar`,
-    description, path: at(page), here: '/blog', ads: posts.length > 0, noindex: Boolean(q) || posts.length === 0,
+    description, path: at(page), here: '/blog', ads: posts.length > 0, noindex: Boolean(q) || posts.length === 0 || topic?.n < 2, // a topic with one post only repeats that post
     extra: h`${page > 1 && h`<link rel="prev" href="${site + at(page - 1)}" />`}${more && h`<link rel="next" href="${site + at(page + 1)}" />`}`,
     data: q ? [] : [
       topic ? crumbs(site, [['Home', '/'], ['Blog', '/blog'], [topic.topic, base]]) : crumbs(site, [['Home', '/'], ['Blog', '/blog']]),
       { '@context': 'https://schema.org', '@type': topic ? 'CollectionPage' : 'Blog', name: topic ? topic.topic : 'Munna Kumar’s blog', url: site + base, author: author(site) },
     ],
     body: h`<div class="wrap list">
-      <div class="list-head"><h1 class="title">${heading}</h1>
+      <div class="list-head"><div><h1 class="title">${heading}</h1>${topic && page === 1 && h`<p class="lead">${line(description)}</p>`}</div>
         <form class="find" action="/blog" role="search"><label for="search">Search posts</label><div><input id="search" type="search" name="q" value="${q}" maxlength="80" /><button class="button small">Search</button></div></form></div>
       ${topics.length > 1 && h`<ul class="topics" aria-label="Topics"><li><a href="/blog"${!topic && !q && raw(' aria-current="page"')}>All posts</a></li>${topics.map((t) => h`<li><a href="/blog/topic/${t.topic_slug}"${topic?.topic_slug === t.topic_slug && raw(' aria-current="page"')}>${t.topic} <i>${t.n}</i></a></li>`)}</ul>`}
       ${posts.length ? h`<ol class="index">${posts.map((p, i) => row(p, i === 0 && page === 1 && !q))}</ol>`
@@ -114,7 +122,7 @@ export const sitemap = (site, posts, topics, infoDate) => {
   const one = (path, last, image) => `<url><loc>${xml(site + path)}</loc>${last ? `<lastmod>${at(last)}</lastmod>` : ''}${image ? `<image:image><image:loc>${xml(site + image)}</image:loc></image:image>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[
     one('/'), ...(posts.length ? [one('/blog', newest)] : []), one('/about', infoDate), one('/contact', infoDate), one('/privacy', infoDate), one('/terms', infoDate),
-    ...topics.map((t) => one(`/blog/topic/${t.topic_slug}`, t.last)), ...posts.map((p) => one(to(p), p.revised_at ?? p.publish_at, p.cover)),
+    ...topics.filter((t) => t.n > 1).map((t) => one(`/blog/topic/${t.topic_slug}`, t.last)), ...posts.map((p) => one(to(p), p.revised_at ?? p.publish_at, p.cover)),
   ].join('\n')}\n</urlset>\n`;
 };
 export const feed = (site, posts) => `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Munna Kumar’s blog</title><link>${site}/blog</link><description>Dynamics 365 Finance &amp; Operations, X++, integrations and web apps.</description><atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml"/>\n${posts.map((p) => `<item><title>${xml(p.title)}</title><link>${xml(site + to(p))}</link><guid isPermaLink="true">${xml(site + to(p))}</guid><pubDate>${new Date(p.publish_at).toUTCString()}</pubDate>${p.topic ? `<category>${xml(p.topic)}</category>` : ''}<description>${xml(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`;

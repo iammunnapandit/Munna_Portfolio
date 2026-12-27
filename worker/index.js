@@ -67,7 +67,7 @@ async function answer(request, env, ctx) {
   if (path.startsWith('/auth/')) return auth(request, env, url);
   if (path.startsWith('/api/')) {
     if (import.meta.env.DEV && path === '/api/latest') return plain(latest((await db.listPosts(env, { limit: 3 })).posts), 'text/html');
-    return await admin(request, env) ? api(request, env, url) : Response.json({ error: 'Your sign-in has ended. Sign in again in a new tab, then come back and save.' }, { status: 401 });
+    return await admin(request, env) ? api(request, env, url, ctx) : Response.json({ error: 'Your sign-in has ended. Sign in again in a new tab, then come back and save.' }, { status: 401 });
   }
   if (!['GET', 'HEAD'].includes(request.method)) return plain('Not allowed', 'text/plain', 405);
   if (path.startsWith('/media/')) return picture(request, env, ctx, path.slice(7));

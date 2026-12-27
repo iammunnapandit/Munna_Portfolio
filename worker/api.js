@@ -30,6 +30,7 @@ function clean(b) {
     if (!post.description) throw new Bad('Write a short description first. Google and the blog list show it.');
     if (!post.topic || !post.topic_slug) throw new Bad('Choose a topic first.');
     if (!post.words) throw new Bad('The post is empty.');
+    if (/\[\[\s*Munna:/i.test(post.text)) throw new Bad('A note to you is still in the post. Look for [[Munna:');
     post.publish_at ??= Date.now();
   }
   return post;
@@ -72,7 +73,20 @@ async function freeSlug(env, wanted, id = 0) {
   return free;
 }
 
-export async function api(request, env, url) {
+// Tells Bing and the other search engines that use IndexNow about a new or changed post straight away. Google doesn't use it; it reads the sitemap.
+// The key isn't a secret: public/<key>.txt shows that this site is ours.
+const KEY = 'a41c7e0b95d24f6f8e3b1d07c26a59f4';
+async function announce(env, url, posts) {
+  const live = posts.filter((p) => p?.status === 'published' && p.publish_at <= Date.now());
+  if (!live.length || /^(localhost|127\.)/.test(url.hostname)) return;
+  const urlList = [...new Set([...posts.map((p) => `${env.SITE}/blog/${p.slug}`), `${env.SITE}/blog`])];
+  try {
+    const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: new URL(env.SITE).hostname, key: KEY, urlList }) });
+    console.log('IndexNow', r.status, urlList.join(' '));
+  } catch (e) { console.error('IndexNow', e); }
+}
+
+export async function api(request, env, url, ctx) {
   const { method } = request;
   if (method !== 'GET') {
     if (request.headers.get('origin') !== url.origin) return fail('This request didn’t come from the blog desk.', 403);
@@ -85,14 +99,16 @@ export async function api(request, env, url) {
       if (method === 'POST') {
         const post = clean(await request.json());
         post.slug = await freeSlug(env, post.slug);
-        return json({ post: await db.createPost(env, post) }, 201);
+        const made = await db.createPost(env, post);
+        ctx.waitUntil(announce(env, url, [made]));
+        return json({ post: made }, 201);
       }
     }
     if (what === 'posts' && /^\d+$/.test(id ?? '')) {
       const old = await db.adminPost(env, Number(id));
       if (!old) return fail('This post was deleted.', 404);
       if (method === 'GET') return json({ post: old });
-      if (method === 'DELETE') { await db.removePost(env, old.id); return json({ ok: true }); }
+      if (method === 'DELETE') { await db.removePost(env, old.id); ctx.waitUntil(announce(env, url, [old])); return json({ ok: true }); }
       if (method === 'PUT') {
         const b = await request.json();
         const post = clean(b);
@@ -102,6 +118,7 @@ export async function api(request, env, url) {
           post.slug = await freeSlug(env, post.slug, old.id);
         }
         const saved = await db.updatePost(env, old, post);
+        if (saved) ctx.waitUntil(announce(env, url, [saved, old]));
         return saved ? json({ post: saved }) : fail('This post was changed in another tab. Reload to see the newest version.', 409);
       }
     }

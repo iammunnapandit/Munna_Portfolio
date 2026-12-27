@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { call } from './api.js';
 import { backup } from './backup.js';
+import { bring } from './bring.js';
 
 const day = (ms) => new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const kind = (p, now) => (p.status === 'draft' ? 'draft' : p.publish_at > now ? 'waiting' : 'live');
@@ -10,6 +11,9 @@ export default function Posts({ posts, problem, go, refresh }) {
   const [show, setShow] = useState('all');
   const [gone, setGone] = useState(null);
   const [saving, setSaving] = useState('');
+  const [step, setStep] = useState('');
+  const [wrong, setWrong] = useState('');
+  const pick = useRef(null);
   const now = Date.now();
   const list = posts?.map((p) => ({ ...p, kind: kind(p, now) })) ?? [];
   const seen = list.filter((p) => show === 'all' || p.kind === show);
@@ -17,9 +21,17 @@ export default function Posts({ posts, problem, go, refresh }) {
     setSaving('Collecting…');
     try { await backup((n, of) => setSaving(`${n} of ${of} pictures`)); setSaving(''); } catch (e) { setSaving(e.message); }
   }
+  async function open(file) {
+    if (!file) return;
+    setWrong(''); setStep('Opening the file…');
+    try { const post = await bring(file, setStep); refresh(); go(`/admin/post/${post.id}`); } catch (e) { setWrong(e.message); setStep(''); }
+  }
   return (
     <main className="wrap plain">
-      <div className="page-head"><h1>Your posts</h1><a className="button" href="/admin/new" onClick={go}>Write a post</a></div>
+      <div className="page-head"><h1>Your posts</h1><div className="head-buttons"><button className="button paper-button" onClick={() => pick.current.click()} disabled={Boolean(step)}>Open a draft file</button><a className="button" href="/admin/new" onClick={go}>Write a post</a></div>
+        <input ref={pick} type="file" accept=".html,.htm,text/html" hidden onChange={(e) => { open(e.target.files[0]); e.target.value = ''; }} /></div>
+      {step && <p role="status">{step}</p>}
+      {wrong && <p className="problem" role="alert">{wrong}</p>}
       {problem && <p className="problem" role="alert">{problem}</p>}
       {posts && posts.length > 0 && (
         <div className="filters" role="group" aria-label="Show">
