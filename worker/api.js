@@ -1,5 +1,6 @@
 // What the blog desk talks to. Every address here needs the signed-in owner.
 import * as db from './db.js';
+import { mailReady, sendPost } from './mail.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 const fail = (message, status = 400) => json({ error: message }, status);
@@ -21,6 +22,7 @@ function clean(b) {
     cover: media(b.cover), cover_alt: text(b.cover_alt, 300, 'The picture description'), cover_w: whole(b.cover_w, 9999), cover_h: whole(b.cover_h, 9999), share_image: media(b.share_image),
     doc: typeof b.doc === 'string' ? b.doc : '', html: typeof b.html === 'string' ? b.html : '', toc: Array.isArray(b.toc) ? JSON.stringify(b.toc) : '[]', text: typeof b.text === 'string' ? b.text.slice(0, 120000) : '',
     words: whole(b.words, 1e6), minutes: Math.max(1, whole(b.minutes, 999)), status: b.status === 'published' ? 'published' : 'draft', publish_at: Number.isFinite(b.publish_at) ? b.publish_at : null,
+    series: text(b.series, 60, 'The series name'), part: whole(b.part, 99),
   };
   if (!post.slug || post.slug === 'topic') throw new Bad('The link can have only small English letters, numbers and dashes.');
   if (post.doc.length + post.html.length + post.text.length > 1.7e6) throw new Bad('This post is too long for one page. Split it into two.');
@@ -63,7 +65,7 @@ async function settings(request) {
   // Either the code alone or the whole meta tag from Search Console works.
   const google = (String(b.google ?? '').match(/content=["']([\w-]{20,100})["']/) ?? String(b.google ?? '').trim().match(/^([\w-]{20,100})$/) ?? [, ''])[1];
   if (b.google?.trim() && !google) throw new Bad('That doesn’t look like a Search Console code. Paste the whole tag Google gives you.');
-  return { adsense, google };
+  return { adsense, google, comments: b.comments === 'off' ? 'off' : 'on' };
 }
 
 // When a draft's link is still made from its title, two posts with the same title get a number at the end.
@@ -95,7 +97,7 @@ export async function api(request, env, url, ctx) {
   const [, , what, id] = url.pathname.split('/');
   try {
     if (what === 'posts' && !id) {
-      if (method === 'GET') return json({ posts: await db.adminList(env), now: Date.now() });
+      if (method === 'GET') { const [posts, waiting] = await Promise.all([db.adminList(env), db.waitingComments(env)]); return json({ posts, waiting, now: Date.now() }); }
       if (method === 'POST') {
         const post = clean(await request.json());
         post.slug = await freeSlug(env, post.slug);
@@ -129,9 +131,22 @@ export async function api(request, env, url, ctx) {
     if (what === 'settings') {
       if (method === 'PUT') await db.saveSettings(env, await settings(request));
       const s = await db.settings(env);
-      return json({ settings: { adsense: s.adsense ?? '', google: s.google ?? '' }, site: env.SITE });
+      return json({ settings: { adsense: s.adsense ?? '', google: s.google ?? '', comments: s.comments ?? 'on' }, site: env.SITE });
     }
-    if (what === 'backup' && method === 'GET') return json({ made: new Date().toISOString(), site: env.SITE, posts: await db.everything(env) });
+    if (what === 'comments') {
+      if (method === 'GET' && !id) return json({ comments: await db.allComments(env), subs: await db.subCount(env), mail: mailReady(env) });
+      if (/^\d+$/.test(id ?? '')) {
+        if (method === 'DELETE') { await db.removeComment(env, Number(id)); return json({ ok: true }); }
+        if (method === 'PUT') { const b = await request.json(); await db.setComment(env, Number(id), b.status === 'shown' ? 'shown' : 'waiting', text(b.reply, 2000, 'Your answer')); return json({ ok: true }); }
+      }
+    }
+    if (what === 'mail' && method === 'POST') {
+      const post = await db.liveId(env, Number((await request.json()).id));
+      if (!post) throw new Bad('Choose a post that’s live.');
+      if (!mailReady(env)) throw new Bad('Email isn’t set up yet.');
+      return json(await sendPost(env, await db.adminPost(env, post.id)));
+    }
+    if (what === 'backup' && method === 'GET') return json({ made: new Date().toISOString(), site: env.SITE, posts: await db.everything(env), comments: await db.allComments(env) });
     return fail('Not found.', 404);
   } catch (e) {
     if (e instanceof Bad) return fail(e.message);

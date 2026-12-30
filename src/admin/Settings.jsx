@@ -36,6 +36,10 @@ export default function Settings({ posts }) {
             <p className="help">Saving this adds Google’s code to the blog pages, your ID to the home page, and makes <a href="/ads.txt" target="_blank" rel="noopener">ads.txt</a>. The privacy page changes to say that ads are shown. The portfolio and the wedding page never show ads.</p>
             <label>Search Console code<input value={s.google} placeholder='<meta name="google-site-verification" …' onChange={(e) => setS({ ...s, google: e.target.value })} /></label>
             <p className="help">In Search Console choose “URL prefix”, then “HTML tag”, and paste the whole tag here.</p>
+            <fieldset className="spaced"><legend>Comments under posts</legend>
+              <label className="choice"><input type="radio" name="comments" checked={s.comments === 'on'} onChange={() => setS({ ...s, comments: 'on' })} />On</label>
+              <label className="choice"><input type="radio" name="comments" checked={s.comments === 'off'} onChange={() => setS({ ...s, comments: 'off' })} />Off</label></fieldset>
+            <p className="help">Nothing shows on the site until you allow it on the Readers page.</p>
             <button className="button small">Save</button> <span role="status">{message}</span>
           </form>
           <section className="ready"><h2>Before you apply for AdSense</h2>

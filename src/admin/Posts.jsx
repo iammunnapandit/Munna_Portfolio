@@ -45,7 +45,7 @@ export default function Posts({ posts, problem, go, refresh }) {
       <ul className="posts">
         {seen.map((p) => (
           <li key={p.id}>
-            <a href={`/admin/post/${p.id}`} onClick={go} lang={p.lang}><b>{p.title || 'No title yet'}</b><span lang="en">{p.kind === 'live' ? `Live since ${day(p.publish_at)}` : p.kind === 'waiting' ? `Goes live ${new Date(p.publish_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : `Draft, changed ${day(p.updated_at)}`}{p.topic && `, ${p.topic}`}, {p.words} words</span></a>
+            <a href={`/admin/post/${p.id}`} onClick={go} lang={p.lang}><b>{p.title || 'No title yet'}</b><span lang="en">{p.kind === 'live' ? `Live since ${day(p.publish_at)}` : p.kind === 'waiting' ? `Goes live ${new Date(p.publish_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : `Draft, changed ${day(p.updated_at)}`}{p.topic && `, ${p.topic}`}, {p.words} words{p.kind === 'live' && <em>{p.views === 1 ? '1 view' : `${p.views} views`}, {p.week} in 7 days{(p.yes > 0 || p.no > 0) && `. Helpful: ${p.yes} yes, ${p.no} no`}</em>}</span></a>
             <i className={`dot ${p.kind}`}>{{ live: 'Live', draft: 'Draft', waiting: 'Scheduled' }[p.kind]}</i>
             {p.kind === 'live' && <a className="small-link" href={`/blog/${p.slug}`} target="_blank" rel="noopener">See it</a>}
             <button className="small-link" onClick={() => setGone(p)}>Delete</button>

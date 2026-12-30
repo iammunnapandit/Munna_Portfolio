@@ -7,7 +7,7 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     // Only these addresses run the backend. Everything else is a plain file, served straight away.
-    "run_worker_first": ["/", "/shell", "/desk", "/admin*", "/auth/*", "/api/*", "/blog*", "/media/*", "/about", "/contact", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/rss.xml", "/ads.txt"]
+    "run_worker_first": ["/", "/shell", "/desk", "/admin*", "/auth/*", "/api/*", "/blog*", "/tools*", "/media/*", "/about", "/contact", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/rss.xml", "/ads.txt"]
   },
   // No ids here on purpose: the first deploy creates the database and the photo store.
   "d1_databases": [{ "binding": "DB", "database_name": "munnakumar-blog" }],
@@ -15,7 +15,11 @@
   "vars": {
     "SITE": "https://www.munnakumar.in",
     // Only these Google accounts can open /admin. Put a comma between them.
-    "ADMIN_EMAIL": "munnapandit2002@gmail.com, munnamkpandit@gmail.com"
+    "ADMIN_EMAIL": "munnapandit2002@gmail.com, munnamkpandit@gmail.com",
+    // New posts by email are sent from this address, once RESEND_API_KEY is added as a secret.
+    "MAIL_FROM": "Munna Kumar <blog@munnakumar.in>"
   },
+  // Stops one person or program from sending votes, comments and sign-ups again and again.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 12, "period": 60 } }],
   "observability": { "enabled": true }
 }

@@ -58,6 +58,8 @@ function Desk({ start, posts, site, go, refresh }) {
   const list = useMemo(() => checks(settled, r), [settled, r]);
   const topics = useMemo(() => [...new Set(posts.map((p) => p.topic).filter(Boolean))], [posts]);
 
+  const series = useMemo(() => [...new Set(posts.map((p) => p.series).filter(Boolean))], [posts]);
+
   const save = useCallback((more = {}) => {
     clearTimeout(timer.current);
     const work = async () => {
@@ -148,7 +150,7 @@ function Desk({ start, posts, site, go, refresh }) {
           <Cover f={f} set={set} onProblem={setHint} />
           <Editor doc={start.f.doc} lang={f.lang} posts={posts.filter((p) => p.status === 'published' && p.id !== now.current.id)} onChange={onDoc} onProblem={setHint} />
         </div>
-        <Panel f={f} set={set} r={r} list={list} topics={topics} live={live} site={site} />
+        <Panel f={f} set={set} r={r} list={list} topics={topics} series={series} live={live} site={site} />
       </main>
       {dialog && <Publish f={f} r={render(f.doc ?? { type: 'doc' })} list={checks(f, r)} live={live} waiting={waiting} onClose={() => setDialog(false)} publish={publish} takeDown={takeDown} />}
       {done && <Done post={done} site={site} onClose={() => setDone(null)} />}

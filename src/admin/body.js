@@ -2,7 +2,7 @@
 import { render } from './render.js';
 import { slugify } from './slug.js';
 
-export const empty = { title: '', description: '', seo_title: '', focus: '', lang: 'en', topic: '', slug: '', autoSlug: true, cover: '', cover_alt: '', cover_w: 0, cover_h: 0, share_image: '', doc: null, status: 'draft', publish_at: null };
+export const empty = { title: '', description: '', seo_title: '', focus: '', lang: 'en', topic: '', slug: '', autoSlug: true, cover: '', cover_alt: '', cover_w: 0, cover_h: 0, share_image: '', doc: null, status: 'draft', publish_at: null, series: '', part: 0 };
 export function bodyOf(x, version) {
   const { html, toc, text, words, minutes } = render(x.doc ?? { type: 'doc' }, { lang: x.lang });
   const topic = x.topic.trim();

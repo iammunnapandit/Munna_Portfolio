@@ -43,7 +43,7 @@ export function headTags(site, page, settings) {
     ${extra}${(data ?? []).map(jsonld)}`;
 }
 
-const links = [['Portfolio', '/'], ['Blog', '/blog'], ['About', '/about'], ['Contact', '/contact']];
+const links = [['Portfolio', '/'], ['Blog', '/blog'], ['Tools', '/tools'], ['About', '/about'], ['Contact', '/contact']];
 
 const header = (here) => h`<a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div class="wrap">
@@ -58,7 +58,7 @@ const header = (here) => h`<a class="skip" href="#main">Skip to the page</a>
 
 const footer = h`<footer class="end"><div class="wrap">
   <p class="end-name">Munna Kumar</p>
-  <ul class="end-links"><li><a href="/">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+  <ul class="end-links"><li><a href="/">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Tools</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
   <ul class="end-links"><li><a href="${person.linkedin}" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="${person.github}" rel="me noopener" target="_blank">GitHub</a></li><li><a href="${person.youtube}" rel="me noopener" target="_blank">YouTube</a></li><li><a href="/rss.xml">RSS</a></li></ul>
   <p class="end-small">© 2026 Munna Kumar</p>
 </div></footer>`;

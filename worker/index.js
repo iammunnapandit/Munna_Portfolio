@@ -5,6 +5,9 @@ import { admin, auth, signIn } from './auth.js';
 import { api } from './api.js';
 import { h } from './html.js';
 import { info, updated } from './info.js';
+import { mailAction, mailPage, mailReady } from './mail.js';
+import { open } from './readers.js';
+import { tools } from './tools.js';
 import { feed, latest, listPage, notFound, postPage, sitemap } from './pages.js';
 import { adsId, baseHeaders, file, render } from './shell.js';
 
@@ -46,14 +49,19 @@ async function blog(request, env, url, path) {
     const topic = topics.find((t) => t.topic_slug === topicSlug);
     return topic && found.posts.length ? render(env, url, listPage(env.SITE, { ...found, page, topics, topic, q: '' }), s) : missing();
   }
+  if (/^\/blog\/mail\/(confirm|stop)$/.test(path)) return render(env, url, await mailPage(env, path.split('/').pop(), url.searchParams.get('t') ?? ''), null, { headers: { ...secret, 'referrer-policy': 'no-referrer' } });
   const slug = path.match(/^\/blog\/([a-z0-9-]+)$/)?.[1];
   if (!slug) return missing();
   if (url.searchParams.has('preview') && await admin(request, env)) {
     const post = await db.anyPost(env, slug);
-    return post ? render(env, url, postPage(env.SITE, post, await db.related(env, post), { preview: true }), null, { headers: secret }) : missing();
+    return post ? render(env, url, postPage(env.SITE, post, await db.related(env, post), { preview: true, series: await db.seriesOf(env, post.series) }), null, { headers: secret }) : missing();
   }
   const post = await db.livePost(env, slug);
-  if (post) return render(env, url, postPage(env.SITE, post, await db.related(env, post)), s);
+  if (post) {
+    const talk = s.comments !== 'off';
+    const [related, series, comments] = await Promise.all([db.related(env, post), db.seriesOf(env, post.series), talk ? db.shownComments(env, post.id) : []]);
+    return render(env, url, postPage(env.SITE, post, related, { series, comments, talk, mail: mailReady(env) }), s);
+  }
   const now = await db.movedTo(env, slug);
   return now ? move(`/blog/${now}`) : missing();
 }
@@ -65,6 +73,8 @@ async function answer(request, env, ctx) {
   if (`www.${url.hostname}` === site.hostname) return move(site.origin + url.pathname + url.search);
 
   if (path.startsWith('/auth/')) return auth(request, env, url);
+  if (path.startsWith('/api/open/')) return open(request, env, url, path.slice(10));
+  if (path.startsWith('/blog/mail/') && request.method === 'POST') return mailAction(request, env, url, path);
   if (path.startsWith('/api/')) {
     if (import.meta.env.DEV && path === '/api/latest') return plain(latest((await db.listPosts(env, { limit: 3 })).posts), 'text/html');
     return await admin(request, env) ? api(request, env, url, ctx) : Response.json({ error: 'Your sign-in has ended. Sign in again in a new tab, then come back and save.' }, { status: 401 });
@@ -80,10 +90,11 @@ async function answer(request, env, ctx) {
   }
   if (path === '/blog' || path.startsWith('/blog/')) return blog(request, env, url, path);
   if (path === '/robots.txt') return plain(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /auth/\n\nSitemap: ${env.SITE}/sitemap.xml\n`, 'text/plain');
-  if (path === '/sitemap.xml') { const [posts, topics] = await Promise.all([db.forSitemap(env), db.topics(env)]); return plain(sitemap(env.SITE, posts, topics, updated), 'application/xml'); }
+  if (path === '/sitemap.xml') { const [posts, topics] = await Promise.all([db.forSitemap(env), db.topics(env)]); return plain(sitemap(env.SITE, posts, topics, updated, Object.keys(tools).filter((t) => t !== '/tools')), 'application/xml'); }
   if (path === '/rss.xml') return plain(feed(env.SITE, await db.forFeed(env)), 'application/xml');
   const s = await db.settings(env);
   if (path === '/ads.txt') return adsId(s) ? plain(`google.com, ${adsId(s)}, DIRECT, f08c47fec0942fa0\n`, 'text/plain') : plain('Not found', 'text/plain', 404);
+  if (tools[path]) return render(env, url, tools[path](env.SITE), s);
   if (info[path]) return render(env, url, info[path](env.SITE, s), s);
   return render(env, url, notFound(), s, { status: 404 });
 }

@@ -31,7 +31,7 @@ export function Cover({ f, set, onProblem }) {
   );
 }
 
-export default function Panel({ f, set, r, list, topics, live, site }) {
+export default function Panel({ f, set, r, list, topics, series, live, site }) {
   const google = f.seo_title.trim() || f.title.trim();
   const left = list.filter((c) => !c.ok).length;
   return (
@@ -45,6 +45,9 @@ export default function Panel({ f, set, r, list, topics, live, site }) {
           <label className="choice"><input type="radio" name="lang" checked={f.lang === 'hi'} onChange={() => set({ lang: 'hi' })} />हिन्दी</label>
         </fieldset>
         <label>Link<span className="with-start"><span>/blog/</span><input value={f.slug} onChange={(e) => set({ slug: typedSlug(e.target.value), autoSlug: false })} onBlur={() => set({ slug: f.slug.replace(/-+$/, '') })} spellCheck="false" /></span></label>
+        <div className="pair"><label>Series, if it’s one of several<input value={f.series} maxLength={60} list="series" placeholder="X++ from zero" onChange={(e) => set({ series: e.target.value })} /></label>
+          {f.series.trim() && <label>Part<input type="number" min="1" max="99" value={f.part || ''} onChange={(e) => set({ part: Number(e.target.value) || 0 })} /></label>}</div>
+        <datalist id="series">{series.map((x) => <option key={x} value={x} />)}</datalist>
         {live && <p className="help">If you change the link of a live post, the old one keeps working.</p>}
       </section>
 

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './admin.css';
 import { call } from './api.js';
 import Posts from './Posts.jsx';
+import Readers from './Readers.jsx';
 import Settings from './Settings.jsx';
 import Write from './Write.jsx';
 
@@ -13,7 +14,8 @@ function App() {
   const [posts, setPosts] = useState(null);
   const [site, setSite] = useState('https://www.munnakumar.in');
   const [problem, setProblem] = useState('');
-  const refresh = useCallback(() => call('posts').then((d) => { setPosts(d.posts); setProblem(''); }, (e) => setProblem(e.message)), []);
+  const [waiting, setWaiting] = useState(0);
+  const refresh = useCallback(() => call('posts').then((d) => { setPosts(d.posts); setWaiting(d.waiting); setProblem(''); }, (e) => setProblem(e.message)), []);
   useEffect(() => {
     refresh();
     call('settings').then((d) => setSite(d.site), () => {});
@@ -38,11 +40,11 @@ function App() {
     <>
       <header className="top"><div className="wrap">
         <a className="logo" href="/" aria-label="Go to the website">MK</a>
-        {!writing && <nav className="desk-nav" aria-label="Main"><a href="/admin" onClick={go} aria-current={path === '/admin' ? 'page' : undefined}>Posts</a><a href="/admin/settings" onClick={go} aria-current={path === '/admin/settings' ? 'page' : undefined}>Settings</a><a href="/blog" target="_blank" rel="noopener">See the blog</a></nav>}
+        {!writing && <nav className="desk-nav" aria-label="Main"><a href="/admin" onClick={go} aria-current={path === '/admin' ? 'page' : undefined}>Posts</a><a href="/admin/readers" onClick={go} aria-current={path === '/admin/readers' ? 'page' : undefined}>Readers{waiting > 0 && ` (${waiting})`}</a><a href="/admin/settings" onClick={go} aria-current={path === '/admin/settings' ? 'page' : undefined}>Settings</a><a href="/blog" target="_blank" rel="noopener">See the blog</a></nav>}
         {!writing && <form method="post" action="/auth/logout"><button className="quiet">Sign out</button></form>}
       </div></header>
       {writing ? <Write key={id ?? 'new'} id={id} posts={posts ?? []} site={site} go={go} refresh={refresh} />
-        : path === '/admin/settings' ? <Settings posts={posts} /> : <Posts posts={posts} problem={problem} go={go} refresh={refresh} />}
+        : path === '/admin/readers' ? <Readers posts={posts} refresh={refresh} /> : path === '/admin/settings' ? <Settings posts={posts} /> : <Posts posts={posts} problem={problem} go={go} refresh={refresh} />}
     </>
   );
 }

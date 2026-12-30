@@ -67,3 +67,49 @@ if (post) {
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
 }
+
+// Readers' answers: views, "Was this helpful?", comments, email. Without scripts these boxes simply don't work or don't show.
+async function tell(what, body) {
+  try {
+    const r = await fetch(`/api/open/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    return { ok: r.ok, text: d.message ?? d.error ?? '' };
+  } catch { return { ok: false, text: 'No internet right now. Try again in a moment.' }; }
+}
+const mark = (store, key, value) => { try { if (value) window[store].setItem(key, value); return window[store].getItem(key); } catch { return null; } };
+const id = Number(post?.dataset.post);
+if (id) {
+  // A view counts after five seconds on the screen, once for each visit.
+  if (!mark('sessionStorage', `seen-${id}`)) {
+    let left = 5;
+    const wait = setInterval(() => { if (!document.hidden && !--left) { clearInterval(wait); mark('sessionStorage', `seen-${id}`, '1'); tell('view', { id }); } }, 1000);
+  }
+  const ask = $('[data-helpful]');
+  if (ask && !mark('localStorage', `helpful-${id}`)) {
+    ask.hidden = false;
+    ask.addEventListener('click', async (e) => {
+      if (!e.target.value) return;
+      const yes = e.target.value === 'yes';
+      const say = $('[role=status]', ask);
+      const buttons = $$('button', ask);
+      buttons.forEach((x) => { x.disabled = true; });
+      const r = await tell('helpful', { id, yes });
+      if (r.ok) { mark('localStorage', `helpful-${id}`, '1'); $('div', ask).remove(); say.textContent = yes ? say.dataset.thanks : say.dataset.sorry; } else { buttons.forEach((x) => { x.disabled = false; }); say.textContent = r.text; }
+    });
+  }
+}
+for (const [box, what] of [['[data-comment]', 'comment'], ['[data-join]', 'join']]) {
+  $(box)?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const button = $('button', form);
+    const say = $('[role=status]', form);
+    button.disabled = true;
+    say.textContent = '…';
+    const r = await tell(what, { id, ...Object.fromEntries(new FormData(form)) });
+    say.textContent = r.text;
+    button.disabled = false;
+    if (r.ok) form.reset();
+  });
+}
+if ($('[data-odata]')) import('../tools/odata.js');

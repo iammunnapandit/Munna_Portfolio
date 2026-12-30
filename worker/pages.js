@@ -65,7 +65,16 @@ const icon = {
   link: raw('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg>'),
 };
 
-export function postPage(site, p, related, { preview = false } = {}) {
+// The box called "website" is hidden from people. Only programs fill it in.
+const trap = h`<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>`;
+const talkBox = (p, comments, t) => h`<section class="talk" id="comments"><h2>${comments.length ? t.comments : t.ask}</h2>
+  ${comments.length > 0 && h`<ol>${comments.map((c) => h`<li><p class="talk-by"><b>${c.name}</b> <time datetime="${iso(c.created_at)}">${day(c.created_at, p.lang)}</time></p><p class="talk-text">${c.text}</p>${c.reply && h`<div class="talk-reply"><p class="talk-by"><b>Munna</b></p><p class="talk-text">${c.reply}</p></div>`}</li>`)}</ol>`}
+  <details><summary class="button small sun">${t.write}</summary><form method="post" data-comment><p>${t.rule}</p>
+    <label>${t.name}<input name="name" maxlength="60" autocomplete="name" required /></label><label>${t.comment}<textarea name="text" rows="5" maxlength="2000" required></textarea></label>${trap}
+    <button class="button small">${t.send}</button><p role="status"></p></form></details></section>`;
+const mailBox = (t) => h`<section class="join"><div><h2>${t.join}</h2><p>${t.joinHelp}</p></div><form method="post" data-join><label>${t.email}<input type="email" name="email" maxlength="200" autocomplete="email" required /></label>${trap}<button class="button small">${t.joinButton}</button><p role="status"></p></form></section>`;
+
+export function postPage(site, p, related, { preview = false, series = [], comments = [], talk = false, mail = false } = {}) {
   const t = words[p.lang] ?? words.en;
   const address = site + to(p);
   const at = p.publish_at ?? p.updated_at;
@@ -83,7 +92,7 @@ export function postPage(site, p, related, { preview = false } = {}) {
       },
       crumbs(site, [['Home', '/'], ['Blog', '/blog'], ...(p.topic ? [[p.topic, `/blog/topic/${p.topic_slug}`]] : []), [p.title, to(p)]]),
     ],
-    body: h`${preview && h`<p class="preview">${t.draft}</p>`}<article class="wrap post" data-post>
+    body: h`${preview && h`<p class="preview">${t.draft}</p>`}<article class="wrap post" data-post="${preview ? '' : p.id}">
       <header class="post-head">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">${t.home}</a></li><li><a href="/blog">${t.blog}</a></li>${p.topic && h`<li><a href="/blog/topic/${p.topic_slug}">${p.topic}</a></li>`}</ol>
         <h1 class="title">${line(p.title)}</h1>
@@ -93,7 +102,8 @@ export function postPage(site, p, related, { preview = false } = {}) {
       ${p.cover && h`<figure class="cover-pic"><i class="tape"></i><img src="${p.cover}" width="${p.cover_w || 1200}" height="${p.cover_h || 675}" alt="${p.cover_alt}" fetchpriority="high" /></figure>`}
       <div class="post-grid${!contents && ' plain'}">
         ${contents && h`<aside class="contents"><details><summary>${t.contents}</summary>${contents}</details></aside>`}
-        <div class="prose">${codes(p.html)}</div>
+        <div class="post-main">${series.length > 1 && h`<nav class="series" aria-label="${t.series}"><p><b>${p.series}</b> <span>${t.part(series.findIndex((x) => x.id === p.id) + 1, series.length)}</span></p><ol>${series.map((x) => h`<li>${x.id === p.id ? h`<span aria-current="page">${line(x.title)}</span>` : h`<a href="${to(x)}">${line(x.title)}</a>`}</li>`)}</ol></nav>`}<div class="prose">${codes(p.html)}</div>
+        ${!preview && h`<div class="helpful" data-helpful hidden><p id="helpful-q">${t.helpful}</p><div role="group" aria-labelledby="helpful-q"><button class="button small mint" value="yes">${t.yes}</button><button class="button small paper-button" value="no">${t.no}</button></div><p role="status" data-thanks="${t.thanks}" data-sorry="${t.sorry}"></p></div>`}</div>
       </div>
       <footer class="post-foot">
         <div class="share"><h2>${t.share}</h2><div>
@@ -102,6 +112,8 @@ export function postPage(site, p, related, { preview = false } = {}) {
           <button class="button small paper-button" data-copy="${address}" data-done="${t.copied}">${icon.link}<span aria-live="polite">${t.copy}</span></button></div></div>
         <div class="writer"><img src="/images/munna-face.webp" width="110" height="110" alt="" loading="lazy" /><div><p class="hand">${t.by}</p><h2>Munna Kumar</h2><p>${t.about}</p><a class="scribble" href="/about">${t.more}</a></div></div>
       </footer>
+      ${talk && !preview && talkBox(p, comments, t)}
+      ${mail && !preview && mailBox(t)}
       ${related.length > 0 && h`<section class="next"><h2 class="title small-title">${t.related}</h2><ul class="leaves">${related.map(card)}</ul></section>`}
     </article>`,
   };
@@ -116,12 +128,12 @@ export const notFound = () => ({
 });
 
 const xml = (s) => esc(s);
-export const sitemap = (site, posts, topics, infoDate) => {
+export const sitemap = (site, posts, topics, infoDate, tools = []) => {
   const at = (ms) => iso(ms);
   const newest = posts.reduce((n, p) => Math.max(n, p.revised_at ?? p.publish_at), 0);
   const one = (path, last, image) => `<url><loc>${xml(site + path)}</loc>${last ? `<lastmod>${at(last)}</lastmod>` : ''}${image ? `<image:image><image:loc>${xml(site + image)}</image:loc></image:image>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[
-    one('/'), ...(posts.length ? [one('/blog', newest)] : []), one('/about', infoDate), one('/contact', infoDate), one('/privacy', infoDate), one('/terms', infoDate),
+    one('/'), ...(posts.length ? [one('/blog', newest)] : []), one('/about', infoDate), one('/contact', infoDate), one('/privacy', infoDate), one('/terms', infoDate), ...tools.map((t) => one(t)),
     ...topics.filter((t) => t.n > 1).map((t) => one(`/blog/topic/${t.topic_slug}`, t.last)), ...posts.map((p) => one(to(p), p.revised_at ?? p.publish_at, p.cover)),
   ].join('\n')}\n</urlset>\n`;
 };
