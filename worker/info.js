@@ -5,7 +5,7 @@ import { author } from './pages.js';
 import { adsId } from './shell.js';
 import { person, certificates } from '../src/content.js';
 
-export const updated = Date.UTC(2026, 11, 27);
+export const updated = Date.UTC(2026, 11, 30);
 const mail = h`<a href="mailto:${person.email}">${person.email}</a>`;
 const out = (to, label) => h`<a href="${to}" target="_blank" rel="noopener">${label}</a>`;
 const page = (heading, lead, body) => h`<div class="wrap info"><h1 class="title">${heading}</h1>${lead && h`<p class="lead">${lead}</p>`}<div class="prose">${body}</div></div>`;
@@ -47,6 +47,8 @@ const privacy = (site, settings) => ({
     <p>The site remembers whether you chose light or dark paper, and whether you’ve already seen the opening page. That stays in your own browser and isn’t sent to me. Clearing your browser’s data for this site removes it.</p>
     <h2>Hosting</h2>
     <p>The site runs on Cloudflare. To deliver pages and keep the site safe, Cloudflare processes technical details such as your IP address, your browser type and the page you asked for. See ${out('https://www.cloudflare.com/privacypolicy/', 'Cloudflare’s privacy policy')}.</p>
+    <h2>Counting visits</h2>
+    <p>I use Cloudflare Web Analytics to see how many times pages are opened. It shows me totals: which pages, which countries, which kinds of device and browser, how fast pages load, and which website people came from. It doesn’t show me who you are.</p>
     <h2>Videos</h2>
     <p>Some pages show a YouTube video. Its preview picture comes from YouTube, and the player loads only when you press play. From then on ${out('https://policies.google.com/privacy', 'Google’s privacy policy')} applies.</p>
     <h2>Advertising</h2>
