@@ -97,7 +97,7 @@ export async function api(request, env, url, ctx) {
   const [, , what, id] = url.pathname.split('/');
   try {
     if (what === 'posts' && !id) {
-      if (method === 'GET') { const [posts, waiting] = await Promise.all([db.adminList(env), db.waitingComments(env)]); return json({ posts, waiting, now: Date.now() }); }
+      if (method === 'GET') { const [posts, comments, blessings] = await Promise.all([db.adminList(env), db.waitingComments(env), db.waitingBlessings(env)]); return json({ posts, waiting: comments + blessings, now: Date.now() }); }
       if (method === 'POST') {
         const post = clean(await request.json());
         post.slug = await freeSlug(env, post.slug);
@@ -134,10 +134,17 @@ export async function api(request, env, url, ctx) {
       return json({ settings: { adsense: s.adsense ?? '', google: s.google ?? '', comments: s.comments ?? 'on' }, site: env.SITE });
     }
     if (what === 'comments') {
-      if (method === 'GET' && !id) return json({ comments: await db.allComments(env), subs: await db.subCount(env), mail: mailReady(env) });
+      if (method === 'GET' && !id) return json({ comments: await db.allComments(env), blessings: await db.allBlessings(env), subs: await db.subCount(env), mail: mailReady(env) });
       if (/^\d+$/.test(id ?? '')) {
         if (method === 'DELETE') { await db.removeComment(env, Number(id)); return json({ ok: true }); }
         if (method === 'PUT') { const b = await request.json(); await db.setComment(env, Number(id), b.status === 'shown' ? 'shown' : 'waiting', text(b.reply, 2000, 'Your answer')); return json({ ok: true }); }
+      }
+    }
+    if (what === 'blessings') {
+      if (method === 'PUT' && id === 'all') { await db.allowBlessings(env, Number((await request.json()).last) || 0); return json({ ok: true }); }
+      if (/^\d+$/.test(id ?? '')) {
+        if (method === 'DELETE') { await db.removeBlessing(env, Number(id)); return json({ ok: true }); }
+        if (method === 'PUT') { await db.setBlessing(env, Number(id), (await request.json()).status === 'shown' ? 'shown' : 'waiting'); return json({ ok: true }); }
       }
     }
     if (what === 'mail' && method === 'POST') {
@@ -146,7 +153,7 @@ export async function api(request, env, url, ctx) {
       if (!mailReady(env)) throw new Bad('Email isn’t set up yet.');
       return json(await sendPost(env, await db.adminPost(env, post.id)));
     }
-    if (what === 'backup' && method === 'GET') return json({ made: new Date().toISOString(), site: env.SITE, posts: await db.everything(env), comments: await db.allComments(env) });
+    if (what === 'backup' && method === 'GET') return json({ made: new Date().toISOString(), site: env.SITE, posts: await db.everything(env), comments: await db.allComments(env), blessings: await db.allBlessings(env) });
     return fail('Not found.', 404);
   } catch (e) {
     if (e instanceof Bad) return fail(e.message);

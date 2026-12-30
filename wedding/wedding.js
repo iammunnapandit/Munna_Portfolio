@@ -335,6 +335,7 @@ if(motion&&'IntersectionObserver' in window){
     petals.push({x:between(-.05,1.05)*air.w,y,r:(small()?6:8)+Math.random()*(small()?5:8),speed:between(42,92),swing:between(14,46),phase:Math.random()*6.3,turn:Math.random()*6.3,spin:between(-.8,.8),flip:Math.random()*6.3,flipSpeed:between(.8,2.4),colour:colours[Math.floor(Math.random()*colours.length)]});
   }
   function shower(count){for(let i=0;i<count;i++)petal(-30-Math.random()*air.h*.8);fall()}
+  window.petalShower=shower;
   function paint(p){
     const r=p.r,pen=air.pen;
     pen.save();
@@ -365,7 +366,7 @@ if(motion&&'IntersectionObserver' in window){
     if(!entry.isIntersecting)return;
     seen.unobserve(entry.target);entry.target.classList.add('in');
   }),{threshold:.14});
-  ['.time-row>div','.keepsake','.letter>*','.events .lotus,.events h2,.update','.schedule article','.gallery .wrap>*','.rsvp .flower'].forEach(group=>all(group).forEach((element,i)=>{
+  ['.time-row>div','.keepsake','.letter>*','.events .lotus,.events h2,.update','.schedule article','.gallery .wrap>*','.bless .wrap>:not(.wall,.thanks)','.rsvp .flower'].forEach(group=>all(group).forEach((element,i)=>{
     element.style.setProperty('--d',(i%6)*.09+'s');element.classList.add('rv');seen.observe(element);
   }));
 

@@ -15,6 +15,7 @@ const tables = [
   "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER NOT NULL, name TEXT NOT NULL, text TEXT NOT NULL, reply TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'waiting', created_at INTEGER NOT NULL)",
   'CREATE INDEX IF NOT EXISTS comments_post ON comments (post_id, status, created_at)',
   "CREATE TABLE IF NOT EXISTS subs (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, token TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'waiting', asked_at INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS blessings (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, text TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'waiting', created_at INTEGER NOT NULL)",
   'CREATE TABLE IF NOT EXISTS sends (post_id INTEGER NOT NULL, sub_id INTEGER NOT NULL, PRIMARY KEY (post_id, sub_id))',
 ];
 // Columns that came later. A database made before them gets them the first time they are needed.
@@ -110,6 +111,15 @@ export const addComment = (env, id, name, text) => run(env, 'INSERT INTO comment
 export const allComments = (env) => all(env, "SELECT c.*, p.title, p.slug FROM comments c JOIN posts p ON p.id = c.post_id ORDER BY (c.status = 'waiting') DESC, c.created_at DESC LIMIT 300");
 export const setComment = (env, id, status, reply) => run(env, 'UPDATE comments SET status = ?, reply = ? WHERE id = ?', status, reply, id);
 export const removeComment = (env, id) => run(env, 'DELETE FROM comments WHERE id = ?', id);
+
+// Blessings on the wedding page
+export const shownBlessings = (env) => all(env, "SELECT id, name, text FROM blessings WHERE status = 'shown' ORDER BY created_at DESC, id DESC LIMIT 500");
+export const allBlessings = (env) => all(env, "SELECT * FROM blessings ORDER BY (status = 'waiting') DESC, created_at DESC, id DESC LIMIT 1000");
+export const waitingBlessings = async (env) => (await one(env, "SELECT COUNT(*) AS n FROM blessings WHERE status = 'waiting'")).n;
+export const addBlessing = (env, name, text) => run(env, 'INSERT INTO blessings (name, text, created_at) VALUES (?, ?, ?)', name, text, now());
+export const setBlessing = (env, id, status) => run(env, 'UPDATE blessings SET status = ? WHERE id = ?', status, id);
+export const allowBlessings = (env, last) => run(env, "UPDATE blessings SET status = 'shown' WHERE status = 'waiting' AND id <= ?", last);
+export const removeBlessing = (env, id) => run(env, 'DELETE FROM blessings WHERE id = ?', id);
 
 export const subBy = (env, column, value) => one(env, `SELECT * FROM subs WHERE ${column === 'token' ? 'token' : 'email'} = ?`, value);
 export async function askSub(env, email, token) {

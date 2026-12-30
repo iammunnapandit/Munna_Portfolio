@@ -35,6 +35,8 @@ Only the accounts in `ADMIN_EMAIL` (in `wrangler.jsonc`) can open the desk.
 
 Views, "Was this helpful?", comments and email are on `/admin` and `/admin/readers`. A comment shows on the site only after you allow it. Your own visits aren't counted while you're signed in.
 
+Blessings from the wedding page (`wedding/bless.js`) wait on the same page and show on `/wedding` after you allow them.
+
 New posts by email stay off until this is done:
 
 1. Make a free account at [resend.com](https://resend.com), add the domain `munnakumar.in` and put the DNS records it shows into Cloudflare.

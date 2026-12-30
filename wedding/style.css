@@ -499,3 +499,38 @@ article.rv.in{animation:stand 1.2s calc(var(--d)*2.4) var(--ease) backwards}
 .primary .ic,.rsvp-link .ic{transition:rotate .35s,scale .35s}
 .primary:hover .ic,.rsvp-link:hover .ic{rotate:-9deg;scale:1.14}
 }
+
+/* Blessings: paper tags hanging on marigold strands */
+.bless{position:relative;background:#f6eddc;text-align:center;--ribbon:24px}
+.bless:before,.bless:after{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:radial-gradient(circle at 50% 0,var(--edge) 16px,var(--foil) 16.6px 18.6px,transparent 19.2px) 50% 0/40px 24px repeat-x;z-index:2;pointer-events:none}
+.bless:before{--edge:#2b0613}
+.bless:after{--edge:#f6eddc;top:100%}
+.bless .wrap{padding-top:clamp(96px,10vw,150px)}
+.bless .update{margin-top:18px}
+.bless .primary{margin-top:28px}
+.thanks{font:500 1.35rem/1.4 var(--serif);color:var(--wine);max-width:26em;margin:24px auto 0;outline:0}
+.thanks:empty{display:none}
+.wall,.wall ul{list-style:none;margin:0;padding:0}
+.wall{display:grid;grid-template-columns:repeat(var(--columns,3),minmax(0,1fr));gap:0 34px;align-items:start;margin:54px auto 0;padding:0 14px;position:relative}
+.wall:before{content:"";position:absolute;left:0;right:0;top:-2px;height:5px;border-radius:5px;background:linear-gradient(#e8c07a,#a8742c);box-shadow:0 3px 6px #4a142426;z-index:1}
+.wall[data-columns="1"]{--columns:1;max-width:400px}
+.wall[data-columns="2"]{--columns:2;max-width:760px}
+.tag{position:relative;margin-top:64px;padding:34px 26px 24px;color:var(--deep);background:#fffaf0;border:1px solid #cda765;border-radius:3px;outline:1px solid #cda76588;outline-offset:-7px;box-shadow:0 14px 26px #4a14241f;transform-origin:50% -56px}
+.tag:before{content:"";position:absolute;left:50%;top:-66px;width:var(--ribbon);height:84px;margin-left:calc(var(--ribbon)/-2);background:url(images/toran.webp) bottom/100% auto no-repeat;filter:drop-shadow(2px 4px 3px #3a0c1c40)}
+.tag p{font:500 1.42rem/1.32 var(--serif);white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
+.tag p:lang(hi){font-size:1.12rem;line-height:1.75}
+.tag b{display:block;margin-top:14px;font:500 .98rem/1.5 var(--sans);overflow-wrap:anywhere}
+.tag small{display:block;margin-top:6px;font-size:.88rem;opacity:.85}
+.tag.t1{color:#5a0b22;background:#f7b53c;border-color:#8c3a17;outline-color:#7c123066}
+.tag.t2{color:#ffe7b4;background:#7c1230;border-color:var(--foil);outline-color:#f0c77799}
+.tag.t3{color:#5a0b22;background:#f8dcd4;border-color:#c98577;outline-color:#a6293f55}
+#blessMore{margin-top:44px}
+.ready{display:flex;flex-wrap:wrap;gap:8px}
+.ready button{padding:8px 13px;font-size:.92rem;line-height:1.4;text-align:left;color:var(--wine);background:#f8ecd6;border:1px solid var(--rule);border-radius:99px}
+.trap{position:absolute;left:-9999px}
+.panel form .primary{width:100%}
+.primary:disabled{opacity:.6;cursor:progress}
+@media(hover:hover){.ready button:hover{background:#f2dfbd}}
+@media(max-width:1050px){.tag{padding-inline:22px}}
+@media(max-width:700px){.wall{margin-top:26px}.ready button{font-size:.95rem}}
+@media(prefers-reduced-motion:no-preference){.tag{animation:hang var(--t,4s) ease-in-out infinite alternate}@keyframes hang{from{transform:rotate(calc(var(--a,.6deg)*-1))}to{transform:rotate(var(--a,.6deg))}}.tag:hover{animation-play-state:paused}}

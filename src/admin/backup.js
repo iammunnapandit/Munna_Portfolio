@@ -6,6 +6,7 @@ export async function backup(progress) {
   const data = await call('backup');
   const files = { 'posts.json': strToU8(JSON.stringify(data, null, 1)) };
   for (const p of data.posts) files[`posts/${p.slug}.html`] = strToU8(`<!doctype html><html lang="${p.lang}"><meta charset="utf-8"><title>${p.title.replace(/</g, '&lt;')}</title><h1>${p.title.replace(/</g, '&lt;')}</h1>${p.html.replaceAll('src="/media/', 'src="../media/')}</html>`);
+  if (data.blessings?.length) files['wedding-blessings.txt'] = strToU8(data.blessings.map((b) => `${b.text}\n${b.name}, ${new Date(b.created_at).toLocaleDateString('en-IN')}`).join('\n\n'));
   const names = [];
   let cursor = '';
   do { const page = await call(`media${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`); names.push(...page.names); cursor = page.cursor; } while (cursor);

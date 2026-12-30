@@ -14,6 +14,7 @@
 <script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('closed');setTimeout(()=>window.weddingReady||document.documentElement.classList.remove('closed'),8000)}</script>
 <link rel="preload" href="/wedding/images/toran.webp" as="image">
 <script src="/wedding/wedding.js" defer onerror="document.documentElement.classList.remove('closed')"></script>
+<script src="/wedding/bless.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -45,6 +46,7 @@
 <a href="#story" data-hi="हमारी कहानी">Our Story</a>
 <a href="#events" data-hi="कार्यक्रम">Celebrations</a>
 <a href="#gallery" data-hi="तस्वीरें">Gallery</a>
+<a href="#blessings" data-hi="आशीर्वाद">Blessings</a>
 </nav>
 <div class="actions">
 <button id="language" lang="hi" aria-label="हिन्दी में देखें">हिन्दी</button>
@@ -145,6 +147,17 @@
 <button id="viewAll" class="calendar-link" data-photo="0"><svg class="ic" viewBox="0 0 24 24"><use href="#expand"/></svg><span data-hi="सभी 8 तस्वीरें देखें">View all 8 photos</span></button>
 </div>
 </section>
+<section id="blessings" class="bless">
+<div class="wrap">
+<div class="lotus"><svg><use href="#bud"/></svg></div>
+<h2 data-hi="अपना आशीर्वाद दीजिए">Leave us your blessing</h2>
+<p class="update" data-hi="एक-दो पंक्तियाँ भी काफ़ी हैं। हम हर संदेश पढ़ेंगे।">A line or two is enough. We’ll read every one.</p>
+<button id="blessOpen" class="primary" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c1-7 6-14 16-16-1 9-7 14-13 14M4 20l7-9"/></svg><span data-hi="आशीर्वाद लिखें">Write a blessing</span></button>
+<p id="blessThanks" class="thanks" role="status" tabindex="-1"></p>
+<ul id="wall" class="wall"></ul>
+<button id="blessMore" class="calendar-link" hidden><span data-hi="और आशीर्वाद देखें">Show more blessings</span></button>
+</div>
+</section>
 <section id="rsvp" class="rsvp">
 <canvas id="sky" aria-hidden="true"></canvas>
 <img src="/wedding/images/roses.webp" loading="lazy" class="flower left" alt=""><img src="/wedding/images/roses.webp" loading="lazy" class="flower right" alt="">
@@ -164,6 +177,24 @@
 <p id="eventDate"></p>
 <a class="primary" id="google" target="_blank" rel="noopener noreferrer" data-hi="Google कैलेंडर में जोड़ें">Add to Google Calendar</a>
 <a class="calendar-link" id="ical" data-hi="Apple और Outlook के लिए फ़ाइल लें (.ics)">Apple Calendar / Outlook (.ics)</a>
+</dialog>
+<dialog id="blessBox" aria-labelledby="blessTitle" class="panel">
+<button class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+<div class="lotus"><svg><use href="#bud"/></svg></div>
+<h2 id="blessTitle" data-hi="आपका आशीर्वाद">Your blessing</h2>
+<form id="blessForm" method="post">
+<label><span data-hi="आपका नाम">Your name</span><input name="name" maxlength="50" autocomplete="name" required></label>
+<label><span data-hi="आपका संदेश">Your message</span><textarea name="text" rows="4" maxlength="300" required></textarea></label>
+<div class="ready" id="blessReady">
+<button type="button" data-hi="आप दोनों का जीवन खुशियों से भरा रहे।">Wishing you both a lifetime of happiness.</button>
+<button type="button" data-hi="ईश्वर की कृपा आप दोनों पर बनी रहे।">May God bless you both.</button>
+<button type="button" data-hi="सदा सुखी रहो।">Stay happy together, always.</button>
+</div>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p data-hi="हम पहले पढ़ेंगे, फिर आपका नाम और संदेश इस पेज पर सबको दिखेगा। फ़ोन नंबर न लिखें।">We read it first. Then your name and message show on this page for everyone. Please leave out phone numbers.</p>
+<button class="primary" data-hi="भेजें">Send</button>
+<output id="blessSay" role="status"></output>
+</form>
 </dialog>
 <dialog id="viewer" aria-label="Engagement photos">
 <button class="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#close"/></svg></button>
