@@ -38,7 +38,7 @@
 .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
 .prose :is(th, td) { min-width: 7em; padding: 11px 16px; text-align: left; vertical-align: top; border: 0 solid #15131c33; border-width: 0 1.5px 1.5px 0; } .prose :is(th, td):last-child { border-right: 0; } .prose tr:last-child > * { border-bottom: 0; }
 [data-theme='dark'] .prose :is(th, td) { border-color: #ffffff2e; }
-.prose th { font-weight: 700; color: var(--ink); background: var(--sky); border-bottom: 3px solid var(--ink); } .prose :is(th, td) p { margin: 0; } .prose :is(th, td) code { white-space: nowrap; }
+.prose :is(th, .corner) { font-weight: 700; color: var(--ink); background: var(--sky); border-bottom: 3px solid var(--ink); } .prose :is(th, td) p { margin: 0; } .prose :is(th, td) code { white-space: nowrap; }
 .prose th[scope='row'] { background: none; border-bottom: 1.5px solid #15131c33; } [data-theme='dark'] .prose th[scope='row'] { border-bottom-color: #ffffff2e; }
 
 .clip { position: relative; margin-block: 1.8em; aspect-ratio: 16 / 9; background: #15131c; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; } [data-theme='dark'] .clip { border-color: #ffffff59; }

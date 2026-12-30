@@ -17,7 +17,7 @@ const about = (site) => ({
     <p class="lead">I’m a Dynamics 365 Finance & Operations consultant from Bihar, India. I write X++ at work, and React when something outside the ERP has to talk to it.</p></div></div>
     <div class="prose">
     <h2>What I write about</h2>
-    <p>Mostly the things I had to work out for myself: X++ and Finance & Operations development, OData and other integrations, Azure, and building web apps. Some posts are in English and some are in Hindi.</p>
+    <p>Mostly the things I had to work out for myself: X++ and Finance & Operations development, OData and other integrations, Azure, and building web apps. I use easy words, so you don’t need to be an expert to follow.</p>
     <h2>Where I’ve worked</h2>
     <p>I started in 2023 on the support side at GE Vernova, looking after servers, switches and people whose computers had stopped working. In January 2024 I joined AtiSunya in Noida and started writing X++. As it was a startup, I built web front ends there too. In September 2026 I joined EY as a consultant.</p>
     <h2>Certifications</h2>

@@ -47,7 +47,7 @@ export default function Pen() {
       <svg ref={sheet} className={`sketch ${on ? 'on' : ''}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-hidden="true">
         {strokes.map((s, i) => <path key={i} d={s.d} stroke={s.color} />)}
       </svg>
-      <div className={`pen ${on ? 'on' : ''}`} role="group" aria-label="Draw on the page">
+      <aside className={`pen ${on ? 'on' : ''}`} aria-label="Draw on the page">
         {on && <>
           {colors.map((c, i) => <button key={c} className="ink" style={{ background: c }} aria-label={`Pen colour ${i + 1}`} aria-pressed={c === color} onClick={() => setColor(c)} />)}
           <button className="pen-text" disabled={!strokes.length} onClick={() => setStrokes(strokes.slice(0, -1))}>Undo</button>
@@ -57,7 +57,7 @@ export default function Pen() {
         <button className="pen-main" aria-pressed={on} aria-label={on ? 'Put the pencil down' : 'Pick up a pencil and draw on this page'} onClick={toggle}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.300" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{on ? <path d="M5 12.500 10 18 19 6" /> : <path d="m4 20 1.200-5L16 4.200a2 2 0 0 1 2.800 0l1 1a2 2 0 0 1 0 2.800L9 18.800zM14 6.500l3.500 3.500" />}</svg>
         </button>
-      </div>
+      </aside>
     </>
   );
 }

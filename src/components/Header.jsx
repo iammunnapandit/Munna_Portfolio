@@ -39,6 +39,7 @@ export default function Header() {
         <nav id="links" className={open ? 'open' : ''} aria-label="Main" onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {links.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={here === id ? 'true' : undefined}>{label}</a>)}
           <a href="/blog">Blog</a>
+          <a href="/tools">Tools</a>
           <a className="only-menu" href="#contact">Contact me</a>
         </nav>
         <button className="round" onClick={flip} aria-label={dark ? 'Switch to light paper' : 'Switch to dark paper'}>

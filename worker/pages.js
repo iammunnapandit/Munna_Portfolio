@@ -8,6 +8,8 @@ const crumbs = (site, list) => ({ '@context': 'https://schema.org', '@type': 'Br
 const to = (p) => `/blog/${p.slug}`;
 // Exam codes such as AI-901 stay in one piece at the end of a line.
 const codes = (html) => raw(html.replace(/\b[A-Z]{2,3}-\d{3}\b(?![^<]*>)/g, '<span class="nb">$&</span>'));
+// A wide table can be scrolled with the keyboard, and an empty corner isn’t read out as a heading.
+const tables = (html) => html.replaceAll('<div class="table">', '<div class="table" tabindex="0" role="region" aria-label="Table">').replaceAll('<tr><th></th>', '<tr><td class="corner"></td>');
 const line = (text) => codes(esc(text));
 const colours = ['sun', 'mint', 'pink', 'sky', 'lilac'];
 const colour = (s) => colours[[...String(s)].reduce((n, c) => n + c.codePointAt(0), 0) % colours.length];
@@ -102,7 +104,7 @@ export function postPage(site, p, related, { preview = false, series = [], comme
       ${p.cover && h`<figure class="cover-pic"><i class="tape"></i><img src="${p.cover}" width="${p.cover_w || 1200}" height="${p.cover_h || 675}" alt="${p.cover_alt}" fetchpriority="high" /></figure>`}
       <div class="post-grid${!contents && ' plain'}">
         ${contents && h`<aside class="contents"><details><summary>${t.contents}</summary>${contents}</details></aside>`}
-        <div class="post-main">${series.length > 1 && h`<nav class="series" aria-label="${t.series}"><p><b>${p.series}</b> <span>${t.part(series.findIndex((x) => x.id === p.id) + 1, series.length)}</span></p><ol>${series.map((x) => h`<li>${x.id === p.id ? h`<span aria-current="page">${line(x.title)}</span>` : h`<a href="${to(x)}">${line(x.title)}</a>`}</li>`)}</ol></nav>`}<div class="prose">${codes(p.html)}</div>
+        <div class="post-main">${series.length > 1 && h`<nav class="series" aria-label="${t.series}"><p><b>${p.series}</b> <span>${t.part(series.findIndex((x) => x.id === p.id) + 1, series.length)}</span></p><ol>${series.map((x) => h`<li>${x.id === p.id ? h`<span aria-current="page">${line(x.title)}</span>` : h`<a href="${to(x)}">${line(x.title)}</a>`}</li>`)}</ol></nav>`}<div class="prose">${codes(tables(p.html))}</div>
         ${!preview && h`<div class="helpful" data-helpful hidden><p id="helpful-q">${t.helpful}</p><div role="group" aria-labelledby="helpful-q"><button class="button small mint" value="yes">${t.yes}</button><button class="button small paper-button" value="no">${t.no}</button></div><p role="status" data-thanks="${t.thanks}" data-sorry="${t.sorry}"></p></div>`}</div>
       </div>
       <footer class="post-foot">
