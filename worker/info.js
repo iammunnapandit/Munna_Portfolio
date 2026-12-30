@@ -42,13 +42,20 @@ const contact = () => ({
 const privacy = (site, settings) => ({
   title: 'Privacy policy | Munna Kumar', description: 'What munnakumar.in stores, who else receives data when you visit, and how to ask about it.', path: '/privacy',
   body: page('Privacy policy', `Last updated ${day(updated)}`, h`
-    <p>This policy covers munnakumar.in, which is run by me, Munna Kumar. You can read everything here without an account, and I don’t ask for your name, email or phone number.</p>
+    <p>This policy covers munnakumar.in, which is run by me, Munna Kumar. You can read everything here without an account, and nothing here asks for your phone number.</p>
     <h2>What is kept in your browser</h2>
     <p>The site remembers whether you chose light or dark paper, and whether you’ve already seen the opening page. That stays in your own browser and isn’t sent to me. Clearing your browser’s data for this site removes it.</p>
     <h2>Hosting</h2>
     <p>The site runs on Cloudflare. To deliver pages and keep the site safe, Cloudflare processes technical details such as your IP address, your browser type and the page you asked for. See ${out('https://www.cloudflare.com/privacypolicy/', 'Cloudflare’s privacy policy')}.</p>
     <h2>Counting visits</h2>
     <p>I use Cloudflare Web Analytics to see how many times pages are opened. It shows me totals: which pages, which countries, which kinds of device and browser, how fast pages load, and which website people came from. It doesn’t show me who you are.</p>
+    <p>Each post also has its own counter of how many times it was opened, and of the Yes and No answers to “Was this helpful?”. Only the numbers are kept. Your browser remembers that you answered, so that it doesn’t ask again.</p>
+    <h2>Comments</h2>
+    <p>If you write a comment, I keep the name and the words you type, and the time. I read it first. If I allow it, your name and comment are public under the post. Write to me if you want it changed or removed.</p>
+    <h2>New posts by email</h2>
+    <p>If you subscribe, I keep your email address and use it only to tell you about new posts. You get nothing until you confirm. The emails are sent through ${out('https://resend.com/legal/privacy-policy', 'Resend')}. Every email has a link that stops them and deletes your address here.</p>
+    <h2>Tools</h2>
+    <p>What you type into the tools on this site stays in your browser. It isn’t sent to me.</p>
     <h2>Videos</h2>
     <p>Some pages show a YouTube video. Its preview picture comes from YouTube, and the player loads only when you press play. From then on ${out('https://policies.google.com/privacy', 'Google’s privacy policy')} applies.</p>
     <h2>Advertising</h2>
@@ -72,6 +79,8 @@ const terms = () => ({
     <p>By using munnakumar.in you agree to these terms.</p>
     <h2>Using the code</h2>
     <p>You can use the code samples from my posts in your own work, including paid work. They come as they are, without any warranty. Test them somewhere safe before they go near a live system.</p>
+    <h2>Comments</h2>
+    <p>Be polite and stay on the subject. Don’t post secrets, other people’s data or adverts. I choose which comments are shown and can remove them.</p>
     <h2>Using the writing and pictures</h2>
     <p>The posts and pictures are mine unless a post says otherwise. You’re welcome to quote a short part with a link back to the post. Please don’t republish a whole post without asking me.</p>
     <h2>Not professional advice</h2>
