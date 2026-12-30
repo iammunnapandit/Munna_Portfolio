@@ -113,7 +113,9 @@ all('[data-calendar]').forEach(button=>button.onclick=()=>{
   const date=hi?(tilak?'बुधवार, 24 फ़रवरी 2027':'शनिवार, 27 फ़रवरी 2027'):(tilak?'Wednesday, 24 February 2027':'Saturday, 27 February 2027');
   $('eventName').textContent=event;
   $('eventDate').textContent=date;
-  const query=new URLSearchParams({action:'TEMPLATE',text:(hi?'मुन्ना और रानी · ':'Munna & Rani · ')+event,dates:'202702'+day+'/202702'+(Number(day)+1)});
+  const place=tilak?(hi?'ग्राम जमालपुर, आंदर, सिवान, बिहार 841231':'Village Jamalpur, Andar, Siwan, Bihar 841231'):(hi?'जगरनाथपुर, जामो बाज़ार, सिवान, बिहार':'Jagarnathpur, Jamo Bazar, Siwan, Bihar');
+  $('eventPlace').textContent=place;
+  const query=new URLSearchParams({action:'TEMPLATE',location:place,text:(hi?'मुन्ना और रानी · ':'Munna & Rani · ')+event,dates:'202702'+day+'/202702'+(Number(day)+1)});
   $('google').href='https://calendar.google.com/calendar/render?'+query;
   const file=tilak?'Munna-Rani-Tilak.ics':'Munna-Rani-Wedding.ics';
   $('ical').href='/wedding/'+file;
@@ -435,6 +437,7 @@ if(motion&&'IntersectionObserver' in window){
       if(opened)return;
       opened=true;
       door.classList.add('open');
+      window.playShehnai?.();
       setTimeout(()=>{root.classList.remove('closed');rest.forEach(part=>part.inert=false);begin()},750);
       setTimeout(()=>door.remove(),2500);
     };

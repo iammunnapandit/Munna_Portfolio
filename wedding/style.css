@@ -127,7 +127,8 @@ dialog::backdrop{background:#1f0c0acf;backdrop-filter:blur(5px)}
 .panel{width:min(460px,92%);max-height:90dvh;padding:42px 32px 32px;text-align:center;border-radius:5px;outline:1px solid var(--rule);outline-offset:-8px}
 .panel h2{font-size:2.6rem}
 .close{position:absolute;top:12px;right:12px;width:44px;height:44px;z-index:3}
-#eventDate{margin:12px 0 25px}
+#eventDate{margin:12px 0 4px}
+#eventPlace{margin:0 0 25px}
 .panel .primary{width:100%}
 .panel .calendar-link{margin-top:16px}
 form{display:flex;flex-direction:column;gap:15px;text-align:left;margin-top:22px}
@@ -534,3 +535,17 @@ article.rv.in{animation:stand 1.2s calc(var(--d)*2.4) var(--ease) backwards}
 @media(max-width:1050px){.tag{padding-inline:22px}}
 @media(max-width:700px){.wall{margin-top:26px}.ready button{font-size:.95rem}}
 @media(prefers-reduced-motion:no-preference){.tag{animation:hang var(--t,4s) ease-in-out infinite alternate}@keyframes hang{from{transform:rotate(calc(var(--a,.6deg)*-1))}to{transform:rotate(var(--a,.6deg))}}.tag:hover{animation-play-state:paused}}
+
+/* Where: address and map on the two cards */
+article{aspect-ratio:400/690}
+.venue{margin:0 0 14px;font-size:.98rem;line-height:1.5;color:#5a0b22;text-wrap:balance}
+.vivah .venue{color:#ffe3a8}
+.links{display:flex;flex-direction:column;align-items:center;gap:8px}
+article .day{margin-bottom:10px}
+
+/* Shehnai button */
+#music{width:40px;height:42px;color:var(--foil)}
+#music .waves,#music[aria-pressed="true"] .muted{display:none}
+#music[aria-pressed="true"] .waves{display:block}
+@media(max-width:700px){#music{width:32px;margin-inline:-4px}}
+@media(max-width:360px){article{aspect-ratio:400/780}article h3{font-size:2.1rem}}

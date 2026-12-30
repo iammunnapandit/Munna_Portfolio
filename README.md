@@ -5,7 +5,8 @@
 | `/` | React portfolio in `src/` |
 | `/blog`, `/tools`, `/about`, `/contact`, `/privacy`, `/terms` | Backend in `worker/` |
 | `/admin` | The blog desk in `src/admin/`, where posts are written |
-| `/wedding` | Plain HTML invitation in `wedding/`, copied into the build as it is |
+| `/wedding` | Plain HTML invitation in `wedding/`, copied into the build as it is. The backend only puts the guest’s name into the WhatsApp preview |
+| `/wedding/invite` | Makes a link for each guest and opens WhatsApp. The names stay in the browser |
 
 Posts are kept in Cloudflare D1 (a database) and pictures in Cloudflare KV. They are not in this repository, so publishing a post needs no commit.
 

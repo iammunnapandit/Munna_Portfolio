@@ -8,6 +8,17 @@
 <meta name="theme-color" content="#2b0613">
 <title>Munna &amp; Rani • 27 February 2027</title>
 <meta name="description" content="With our families, we invite you to celebrate our Tilak on 24 February and Shubh Vivah on 27 February 2027.">
+<!-- What WhatsApp shows with the link. worker/index.js puts the guest's name in when the link has one. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Munna &amp; Rani">
+<meta property="og:title" content="Munna &amp; Rani • 27 February 2027">
+<meta property="og:description" content="Tilak on 24 February, Shubh Vivah on 27 February 2027. Siwan, Bihar. You and your family are warmly invited.">
+<meta property="og:image" content="https://www.munnakumar.in/wedding/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Munna and Rani with garlands, and the dates of their Tilak and wedding">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/wedding/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wedding/images/together.webp" as="image">
 <link rel="stylesheet" href="/wedding/style.css">
@@ -15,6 +26,7 @@
 <link rel="preload" href="/wedding/images/toran.webp" as="image">
 <script src="/wedding/wedding.js" defer onerror="document.documentElement.classList.remove('closed')"></script>
 <script src="/wedding/bless.js" defer></script>
+<script src="/wedding/music.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -49,6 +61,7 @@
 <a href="#blessings" data-hi="आशीर्वाद">Blessings</a>
 </nav>
 <div class="actions">
+<button id="music" aria-pressed="false" aria-label="Play the shehnai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><g class="waves"><path d="M15.500 9a4.500 4.500 0 0 1 0 6"/><path d="M18 6.500a8 8 0 0 1 0 11"/></g><path class="muted" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <button id="language" lang="hi" aria-label="हिन्दी में देखें">हिन्दी</button>
 <a href="#rsvp" class="rsvp-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#envelope"/></svg><span data-hi="जवाब दें">RSVP</span></a>
 <button id="menuBtn" class="mobile" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
@@ -115,17 +128,21 @@
 <h3 data-hi="तिलक समारोह">Tilak Ceremony</h3>
 <time datetime="2027-02-24"><b>24</b><span data-hi="फ़रवरी 2027">February 2027</span></time>
 <div class="day" data-hi="बुधवार">Wednesday</div>
-<button class="calendar-link" data-calendar="24" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
+<p class="venue" data-hi="ग्राम जमालपुर, पोस्ट + थाना आंदर, सिवान, बिहार 841231">Village Jamalpur, PO and PS Andar, Siwan, Bihar 841231</p>
+<div class="links"><button class="calendar-link" data-calendar="24" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
+<a class="calendar-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jamalpur%2C%20Andar%2C%20Siwan%2C%20Bihar%20841231&amp;query_place_id=ChIJJ353VYv3kjkRBNaDdhNcoos" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500C7 15.500 5 12.500 5 9.500a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-hi="रास्ता देखें">Map</span></a></div>
 </article>
 <article class="vivah" data-tilt><svg class="jharokha" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path class="fillp" d="M4 556V196C4 172 14 160 34 154C34 128 50 110 78 106C82 78 108 58 138 60C152 40 180 34 200 6C220 34 248 40 262 60C292 58 318 78 322 106C350 110 366 128 366 154C386 160 396 172 396 196V556Z"/><path class="linep" d="M18 542V202C18 182 28 172 47 168C46 140 60 122 89 119C92 90 114 72 143 75C158 54 182 48 200 27C218 48 242 54 257 75C286 72 308 90 311 119C340 122 354 140 353 168C372 172 382 182 382 202V542Z"/></svg>
 <svg class="rite" viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd35c"/><stop offset=".55" stop-color="#ff8f1f"/><stop offset="1" stop-color="#e8481a"/></linearGradient></defs><g class="fire"><path class="f1" d="M60 92C32 92 28 68 40 50C42 58 46 60 49 60C46 38 54 22 64 8C64 26 78 34 80 50C82 48 83 44 83 41C92 58 90 92 60 92Z" fill="url(#fl)"/><path class="f2" d="M60 92C44 92 42 74 52 62C54 68 57 68 58 66C57 54 62 46 66 40C67 52 76 58 76 72C76 84 70 92 60 92Z" fill="#ffe08a"/></g><path d="M34 86L86 94M86 86L34 94" stroke="#7a3d14" stroke-width="7" stroke-linecap="round"/><path d="M22 94H98L92 106H28Z" fill="#e2ac52"/><path d="M28 106H92L97 116H23Z" fill="#c78d35"/><path d="M16 116H104V126H16Z" fill="#e2ac52"/><path d="M30 100H90M24 121H96" stroke="#7c1230" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg>
 <h3 data-hi="शुभ विवाह">Shubh Vivah</h3>
 <time datetime="2027-02-27"><b>27</b><span data-hi="फ़रवरी 2027">February 2027</span></time>
 <div class="day" data-hi="शनिवार">Saturday</div>
-<button class="calendar-link" data-calendar="27" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
+<p class="venue" data-hi="जगरनाथपुर, जामो बाज़ार, सिवान, बिहार">Jagarnathpur, Jamo Bazar, Siwan, Bihar</p>
+<div class="links"><button class="calendar-link" data-calendar="27" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><use href="#cal"/></svg><span data-hi="कैलेंडर में जोड़ें">Add to calendar</span></button>
+<a class="calendar-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jamo%20Bazar%2C%20Siwan%2C%20Bihar&amp;query_place_id=ChIJd7SsXSzgkjkR7dxDi4GoQpA" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500C7 15.500 5 12.500 5 9.500a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-hi="जामो बाज़ार का रास्ता">Map to Jamo Bazar</span></a></div>
 </article>
 </div>
-<p class="update" data-hi="दोनों कार्यक्रमों का समय और स्थान जल्द ही साझा करेंगे।">We’ll share the times and venues for both celebrations soon.</p>
+<p class="update" data-hi="दोनों कार्यक्रमों का समय जल्द ही बताएँगे।">We’ll share the times for both celebrations soon.</p>
 </div>
 </section>
 <section id="gallery" class="gallery">
@@ -175,6 +192,7 @@
 <div class="lotus"><svg><use href="#bud"/></svg></div>
 <h2 id="eventName"></h2>
 <p id="eventDate"></p>
+<p id="eventPlace"></p>
 <a class="primary" id="google" target="_blank" rel="noopener noreferrer" data-hi="Google कैलेंडर में जोड़ें">Add to Google Calendar</a>
 <a class="calendar-link" id="ical" data-hi="Apple और Outlook के लिए फ़ाइल लें (.ics)">Apple Calendar / Outlook (.ics)</a>
 </dialog>

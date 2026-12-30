@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b0613">
+<title>निमंत्रण भेजें • मुन्ना और रानी</title>
+<link rel="stylesheet" href="/wedding/style.css">
+<style>
+body{background:#f6eddc}
+header .head{display:flex;justify-content:space-between}
+main{width:min(92%,680px);margin:0 auto;padding:44px 0 90px}
+h1{display:block;font:500 clamp(2rem,7vw,3rem)/1.35 var(--serif);letter-spacing:0;color:var(--wine);margin:0 0 6px}
+h2{font-size:1.7rem!important;line-height:1.4!important;letter-spacing:0;margin:46px 0 6px}
+.note{color:#604937;font-size:.98rem}
+form{margin-top:24px;gap:20px}
+textarea{line-height:1.7}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+legend{font-size:.91rem;font-weight:500;padding:0;margin-bottom:6px}
+fieldset label{display:flex;align-items:center;gap:8px;font-size:1rem}
+input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--wine)}
+.guests{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.guests li{display:grid;grid-template-columns:1fr auto;gap:12px 14px;align-items:center;padding:16px 18px;background:#fffaf0;border:1px solid #cda765;border-radius:4px}
+.guests b{font-size:1.1rem;font-weight:500;overflow-wrap:anywhere}
+.guests b span{display:block;font-size:.92rem;font-weight:400;color:#604937}
+.guests .send{min-height:46px;padding:10px 18px}
+.guests .done{border-color:#7da26b;background:#f1f5e6}
+.guests .done .send{background:none;color:var(--wine)}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:.95rem}
+.row button,.clear{color:var(--wine);font-weight:500;border-bottom:1px solid var(--gold);padding:4px 0}
+.row .tick{color:#3c6a28;font-weight:500}
+.clear{margin-top:30px}
+@media(max-width:480px){.guests li{grid-template-columns:1fr}.guests .send{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="mark" href="/wedding" aria-label="Munna and Rani">M<i>&amp;</i>R</a></div></header>
+<main>
+<h1>निमंत्रण भेजें</h1>
+<p class="note">मेहमानों के नाम लिखिए। हर एक के लिए उनके नाम वाला लिंक बन जाएगा। नाम और नंबर सिर्फ़ इसी फ़ोन या कंप्यूटर में रहते हैं।</p>
+<form id="make">
+<label>मेहमानों के नाम, हर लाइन में एक<textarea id="names" rows="5" placeholder="शर्मा जी, 98765 43210&#10;रमेश चाचा" spellcheck="false" required></textarea></label>
+<p>नाम के बाद कॉमा लगाकर मोबाइल नंबर लिखेंगे तो सीधे उनकी चैट खुलेगी। नंबर न हो तो भी चलेगा।</p>
+<fieldset><legend>निमंत्रण किस भाषा में खुले?</legend>
+<label><input type="radio" name="lang" value="hi" checked>हिन्दी</label>
+<label><input type="radio" name="lang" value="en">English</label></fieldset>
+<button class="primary">लिंक बनाएँ</button>
+</form>
+<h2>संदेश</h2>
+<p class="note">चाहें तो बदल सकते हैं। {नाम} और {लिंक} को रहने दीजिए, वहाँ सही नाम और लिंक अपने आप आ जाएगा।</p>
+<form id="words"><label><span id="wordsLabel">हिन्दी संदेश</span><textarea id="message" rows="9"></textarea></label></form>
+<section id="list" hidden>
+<h2 id="count" aria-live="polite" tabindex="-1"></h2>
+<ul class="guests" id="guests"></ul>
+<button class="clear" id="clear">पूरी सूची मिटाएँ</button>
+</section>
+</main>
+<script src="/wedding/invite.js"></script>
+</body>
+</html>

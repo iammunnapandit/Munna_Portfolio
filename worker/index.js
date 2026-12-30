@@ -3,7 +3,7 @@
 import * as db from './db.js';
 import { admin, auth, signIn } from './auth.js';
 import { api } from './api.js';
-import { h } from './html.js';
+import { esc, h } from './html.js';
 import { info, updated } from './info.js';
 import { mailAction, mailPage, mailReady } from './mail.js';
 import { open } from './readers.js';
@@ -13,6 +13,17 @@ import { adsId, baseHeaders, file, render } from './shell.js';
 
 const plain = (body, type, status = 200) => new Response(body, { status, headers: { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'public, max-age=600' } });
 const move = (to, status = 301) => new Response(null, { status, headers: { location: to } });
+// The invitation. A link such as /wedding?to=Sharma+ji shows that name in the WhatsApp preview too.
+async function wedding(env, url) {
+  let html = await file(env, url, '/wedding');
+  const guest = [...(url.searchParams.get('to') ?? '').replace(/\s+/g, ' ').trim()].slice(0, 65).join('');
+  const hindi = url.searchParams.get('lang') === 'hi';
+  const set = (name, value) => { html = html.replace(new RegExp(`(<meta property="${name}" content=")[^"]*`), (_, start) => start + esc(value)); };
+  if (guest) set('og:title', hindi ? `${guest}, आप सादर आमंत्रित हैं` : `${guest}, you are invited`);
+  else if (hindi) set('og:title', 'मुन्ना और रानी • 27 फ़रवरी 2027');
+  if (hindi) set('og:description', 'तिलक 24 फ़रवरी और शुभ विवाह 27 फ़रवरी 2027, सिवान, बिहार। आप सपरिवार सादर आमंत्रित हैं।');
+  return new Response(html, { headers: { ...baseHeaders, 'x-robots-tag': 'noindex' } });
+}
 const secret = { 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-robots-tag': 'noindex' };
 
 async function home(env, url) {
@@ -84,6 +95,7 @@ async function answer(request, env, ctx) {
   if (path !== url.pathname) return move(path + url.search);
 
   if (path === '/') return url.searchParams.has('to') ? move(`/wedding${url.search}`, 302) : home(env, url);
+  if (path === '/wedding') return wedding(env, url);
   if (path === '/admin' || path.startsWith('/admin/')) {
     if (await admin(request, env)) return new Response(await file(env, url, '/desk'), { headers: { ...baseHeaders, ...secret } });
     return render(env, url, { title: 'Blog desk', description: '', path, noindex: true, body: signIn(env, url) }, null, { headers: secret });
